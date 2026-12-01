@@ -75,11 +75,24 @@ Each launcher accepts its JSON config as the first argument, for example `./scri
 - Use the same navigation environments and action normalization across stages. Choose a new `components` path when changing the data or normalization so the warm-up launcher fits matching motion templates.
 - Set joint training’s `motion_prediction_head_path` to the exported head directory and `motion_prior_path` to its `prior.json`. The loader verifies the Base and prediction-head checksums.
 
-## Inference, evaluation and reinforcement learning
+## Inference and evaluation
 
 Use `--checkpoint outputs/AeroBrain` with `python -m inference` or `python -m evaluation`.
 
-See the [navigation runtime guide](docs/navigation.md) for single-image action prediction, closed-loop simulator evaluation and online Flow-GRPO training.
+See the [navigation runtime guide](docs/navigation.md) for single-image action prediction and closed-loop simulator evaluation.
+
+## Reinforcement learning (RL)
+
+[Flow-GRPO](rl/) trains the action expert from groups of four simulator rollouts. To run one online update, start the AeroLoop workers and supply a supervised checkpoint, a training task manifest and the worker registry.
+
+```bash
+uv pip install 'jsonschema>=4.18,<5'
+python -m rl.train --config configs/rl.yaml --base-checkpoint outputs/base-epoch1 \
+  --manifest rl-tasks.json --workers rl-workers.yaml --device cuda \
+  --updates 1 --output outputs/rl-online
+```
+
+The [example config](configs/rl.yaml) uses one simulator world per render GPU (`worlds_per_gpu: 1`) and one active rollout per world (`parallel_members: 1`). Increase one setting at a time on hardware with spare memory and compare throughput and retries. See the [concurrency guide](rl/README.md#rollout-concurrency) for worker setup and the [training guide](docs/navigation.md#flow-grpo) for a CPU smoke test, checkpoint recovery and policy export.
 
 ## Citation
 
