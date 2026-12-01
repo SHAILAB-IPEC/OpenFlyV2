@@ -41,9 +41,7 @@ The separate LeRobot install supplies its v2.1 dataset types and video decoder. 
 
 Set `vlm_name_or_path` in [configs/train.json](configs/train.json) to the local directory containing the Qwen3.5-0.8B weights and processor. In [configs/data.yaml](configs/data.yaml), set the shared navigation `root` to the directory containing the eight configured LeRobot v2.1 environment directories, and set the instruction JSON (LLaVA conversation format) and image root under `mm_datasets` (or set `train_lerobot_only: true` in the training JSON to train on navigation trajectories only).
 
-### Single-node run
-
-From the repository root, run the three stages in order. The example uses eight GPUs for Base and joint training and one GPU for MSP warm-up. Set `NPROC_PER_NODE=1` for a single-GPU run.
+From the repository root, run the three stages in order. The example uses eight GPUs for Base and joint training and one GPU for MSP warm-up (set `NPROC_PER_NODE=1` for a single GPU):
 
 ```bash
 source .venv/bin/activate
@@ -52,6 +50,8 @@ export NPROC_PER_NODE=8
   ./scripts/warmup_msp.sh && \
   ./scripts/train_mam_msp.sh
 ```
+
+The same Base and joint training launchers support multi-node `torchrun`: with shared data and checkpoint storage, set `NNODES`, `NODE_RANK`, `MASTER_ADDR`, and `MASTER_PORT` (default `29500`) on each node when running `./scripts/train_base.sh` and `./scripts/train_mam_msp.sh`, and run `./scripts/warmup_msp.sh` once on a single node between them.
 
 | Stage | Default config | Training and outputs |
 | --- | --- | --- |
@@ -66,20 +66,6 @@ Each launcher accepts its JSON config as the first argument, for example `./scri
 - Set `BASE_LINK` for the Base launcher to choose the final checkpoint alias. Use that path for warm-up’s `checkpoint` and joint training’s `model_name_or_path`. Set warm-up’s `training_config` to the JSON used for this Base run.
 - Use the same navigation environments and action normalization across stages. Choose a new `components` path when changing the data or normalization so the warm-up launcher fits matching motion templates.
 - Set joint training’s `motion_prediction_head_path` to the exported head directory and `motion_prior_path` to its `prior.json`. The loader verifies the Base and prediction-head checksums.
-
-### Multi-node runs
-
-Base and joint training launch `torchrun`. Run the same stage on every allocated node with shared data and checkpoint storage. For example, on two eight-GPU nodes:
-
-```bash
-source .venv/bin/activate
-export NNODES=2 NPROC_PER_NODE=8 MASTER_PORT=29500
-export MASTER_ADDR=node0   # Reachable hostname or IP of the first node
-export NODE_RANK=0         # Set to 1 on the second node
-./scripts/train_base.sh
-```
-
-After Base completes, run `./scripts/warmup_msp.sh` once on one node. Once the head is exported, run `./scripts/train_mam_msp.sh` on both nodes with the same rendezvous settings and their respective ranks.
 
 ## Citation
 
