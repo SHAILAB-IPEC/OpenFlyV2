@@ -1,0 +1,25 @@
+{
+  "checkpoint": "outputs/base-epoch1",
+  "training_config": "configs/train.json",
+  "data_config": "configs/data.yaml",
+  "components": "outputs/motion_components/components.npz",
+  "horizon": 12,
+  "history_steps": 12,
+  "seed": 42,
+  "sample_sizes": {
+    "train": 100000,
+    "validation": 10000,
+    "test": 20000
+  },
+  "output_dir": "outputs/msp_head",
+  "device": "cuda",
+  "extract_batch_size": 8,
+  "extract_num_workers": 2,
+  "batch_size": 512,
+  "steps": 1000,
+  "learning_rate": 0.0001,
+  "seeds": [
+    42
+  ],
+  "classification_only": true
+}

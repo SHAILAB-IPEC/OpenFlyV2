@@ -1,0 +1,20 @@
+OpenFlyV2
+
+Portions of the data and training pipeline carry the following notice:
+Copyright 2025 EO-Robotics Team. All rights reserved.
+The original Apache-2.0 headers appear in data/dataset.py,
+data/lerobot_dataset.py, data/lerobot_compat.py, data/multim_dataset.py,
+data/schema.py, data/transforms.py, training/pipeline_config.py and
+training/trainer.py.
+
+The read-only LeRobot v2.1 dataset, normalization and image-transform
+compatibility code in data/lerobot_compat.py is adapted from LeRobot 0.3.3.
+Copyright 2024 The HuggingFace Inc. team. All rights reserved.
+License: Apache License, Version 2.0
+Source: https://github.com/huggingface/lerobot/tree/v0.3.3
+
+The action expert in model/expert.py adapts Qwen3.5 modeling components from
+Hugging Face Transformers for action chunks and shared recurrent attention state.
+Copyright 2025 The Qwen Team and The HuggingFace Inc. team. All rights reserved.
+License: Apache License, Version 2.0
+Source: https://github.com/huggingface/transformers/tree/v5.5.0/src/transformers/models/qwen3_5

@@ -1,0 +1,27 @@
+# Set the shared root to the directory containing all eight repo_id directories.
+lerobot_datasets:
+  - &navigation
+    repo_id: env_airsim_18
+    root: path/to/navigation-datasets
+    select_video_keys: [observation.images.image]
+    select_state_keys: [observation.states]
+    select_action_keys: [actions]
+    state_mode: MIN_MAX
+  - <<: *navigation
+    repo_id: env_airsim_26
+  - <<: *navigation
+    repo_id: env_airsim_sh
+  - <<: *navigation
+    repo_id: env_gs_ecust
+  - <<: *navigation
+    repo_id: env_gs_nwpu02
+  - <<: *navigation
+    repo_id: env_gs_sjtu01
+  - <<: *navigation
+    repo_id: env_gs_sjtu02
+  - <<: *navigation
+    repo_id: env_ue_smallcity
+mm_datasets:
+  - json_path: path/to/instruction-data.json
+    vision_base_path: path/to/images
+    sampling_strategy: all
