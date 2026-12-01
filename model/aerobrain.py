@@ -2061,8 +2061,6 @@ class AeroBrain(PreTrainedModel, GenerationMixin):
         This additive API does not change sample_actions or SFT. A caller owns
         the lifetime of this context; never reuse it for another observation.
         """
-        if self.motion_prior is not None:
-            raise ValueError("RL v1 supports the Gaussian base only")
         if self._action_prefix_enabled() or getattr(self, "_eval_prev_action_prior", None) is not None:
             raise ValueError("RL v1 does not combine RTC/APC or source shaping")
         self.clear_mam_event_cache()  # absolute history indices are session-local
@@ -2100,7 +2098,9 @@ class AeroBrain(PreTrainedModel, GenerationMixin):
         pooled = hidden[torch.arange(hidden.shape[0], device=hidden.device), last].detach()
         return {"cache": cache, "prefix_len": cache.get_seq_length(), "mask": mask,
                 "position_ids": prefix["position_ids"], "rope": rope,
-                "states": states.detach(), "stop_features": pooled.float()}
+                "states": states.detach(), "stop_features": pooled.float(),
+                "source_features": (self._history_hidden(hidden, prefix["input_ids"], mask).detach().float()
+                                    if self.motion_prior is not None else None)}
 
     @contextmanager
     def _rl_linear_padding(self, mask):

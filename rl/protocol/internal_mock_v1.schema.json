@@ -1,0 +1,840 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AirBrain consumer draft of AeroLoop RL v1",
+  "$comment": "Producer schema unavailable. Reconcile before real integration; never advertise this as producer-verified.",
+  "$defs": {
+    "Observation": {
+      "type": "object",
+      "properties": {
+        "images_base64": {
+          "type": "object",
+          "properties": {
+            "front": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "front"
+          ],
+          "additionalProperties": true
+        },
+        "relative_state": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "frame_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "camera_spec": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "images_base64",
+        "relative_state",
+        "instruction",
+        "frame_id",
+        "camera_spec"
+      ],
+      "additionalProperties": true
+    },
+    "Execution": {
+      "type": "object",
+      "properties": {
+        "requested_action": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "executed_action": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "pose_before": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "pose_after": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "requested_action",
+        "executed_action",
+        "pose_before",
+        "pose_after"
+      ],
+      "additionalProperties": true
+    },
+    "Privileged": {
+      "type": "object",
+      "properties": {
+        "target_geometry": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "endpoint": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "ordered_targets": {
+          "type": "array"
+        },
+        "stage_evidence": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "distance_components": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "collision_this_step": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "collision_ever": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "per_field_validity": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "per_field_source": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "target_geometry",
+        "endpoint",
+        "ordered_targets",
+        "stage_evidence",
+        "distance_components",
+        "collision_this_step",
+        "collision_ever",
+        "per_field_validity",
+        "per_field_source"
+      ],
+      "additionalProperties": true
+    },
+    "Lifecycle": {
+      "type": "object",
+      "properties": {
+        "task_terminated": {
+          "type": "boolean"
+        },
+        "task_truncated": {
+          "type": "boolean"
+        },
+        "rollout_complete": {
+          "type": "boolean"
+        },
+        "terminal_reason": {
+          "enum": [
+            null,
+            "stop",
+            "collision",
+            "task_timeout",
+            "probe_end"
+          ]
+        }
+      },
+      "required": [
+        "task_terminated",
+        "task_truncated",
+        "rollout_complete",
+        "terminal_reason"
+      ],
+      "additionalProperties": true
+    },
+    "Capabilities": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "schema_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "worker_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "env_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "simulator_backend": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_active_sessions": {
+          "const": 1
+        },
+        "config_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "simulator_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supported_task_profiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "coordinate_contract": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "body_axes": {
+              "const": "FLU"
+            },
+            "yaw_unit": {
+              "const": "radian"
+            },
+            "length_unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dataset_to_wire_scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "wire_to_renderer_transform": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "body_axes",
+            "yaw_unit",
+            "length_unit",
+            "dataset_to_wire_scale",
+            "wire_to_renderer_transform"
+          ],
+          "additionalProperties": true
+        },
+        "sensors": {
+          "type": "object",
+          "properties": {
+            "camera_spec": {
+              "type": "object"
+            },
+            "color_order": {
+              "const": "RGB"
+            },
+            "collision": {
+              "type": "boolean"
+            },
+            "target_geometry": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "camera_spec",
+            "color_order",
+            "collision",
+            "target_geometry"
+          ],
+          "additionalProperties": true
+        },
+        "anchor_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "episode_start",
+              "replay_prefix",
+              "snapshot_restore"
+            ]
+          }
+        }
+      },
+      "required": [
+        "contract_version",
+        "schema_sha256",
+        "worker_id",
+        "env_id",
+        "scene_id",
+        "simulator_backend",
+        "max_active_sessions",
+        "config_sha256",
+        "asset_sha256",
+        "simulator_version",
+        "supported_task_profiles",
+        "coordinate_contract",
+        "sensors",
+        "anchor_modes"
+      ],
+      "additionalProperties": true
+    },
+    "CreateRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "env_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config_sha256": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "env_id",
+        "config_sha256"
+      ],
+      "additionalProperties": true
+    },
+    "CreateReply": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config_sha256": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id",
+        "config_sha256"
+      ],
+      "additionalProperties": true
+    },
+    "CloseRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id"
+      ],
+      "additionalProperties": true
+    },
+    "CloseReply": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "closed": {
+          "const": true
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id",
+        "closed"
+      ],
+      "additionalProperties": true
+    },
+    "ResetRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "env_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_manifest_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reward_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment_seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "task_profile": {
+          "enum": [
+            "full_task",
+            "approach_task",
+            "fixed_probe"
+          ]
+        },
+        "budget_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "anchor": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "episode_start",
+                "replay_prefix",
+                "snapshot_restore"
+              ]
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": true
+        },
+        "perturbation_spec": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "env_id",
+        "task_id",
+        "task_manifest_ref",
+        "group_id",
+        "member_id",
+        "policy_version",
+        "reward_version",
+        "environment_seed",
+        "policy_seed",
+        "task_profile",
+        "budget_steps",
+        "anchor",
+        "perturbation_spec"
+      ],
+      "additionalProperties": true
+    },
+    "ReplayStep": {
+      "type": "object",
+      "properties": {
+        "observation_before": {
+          "$ref": "#/$defs/Observation"
+        },
+        "observation_after": {
+          "$ref": "#/$defs/Observation"
+        },
+        "execution": {
+          "$ref": "#/$defs/Execution"
+        },
+        "episode_step_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "episode_step_after": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "observation_before",
+        "observation_after",
+        "execution",
+        "episode_step_before",
+        "episode_step_after"
+      ],
+      "additionalProperties": true
+    },
+    "ResetReply": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "anchor_fingerprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effective_budget_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation"
+        },
+        "privileged": {
+          "$ref": "#/$defs/Privileged"
+        },
+        "episode_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rollout_step": {
+          "const": 0
+        },
+        "replay_trace": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReplayStep"
+          }
+        },
+        "provenance": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id",
+        "attempt_id",
+        "group_id",
+        "member_id",
+        "anchor_fingerprint",
+        "effective_budget_steps",
+        "observation",
+        "privileged",
+        "episode_step",
+        "rollout_step",
+        "replay_trace",
+        "provenance"
+      ],
+      "additionalProperties": true
+    },
+    "StepRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_step_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "action": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 5,
+          "maxItems": 5
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id",
+        "attempt_id",
+        "group_id",
+        "member_id",
+        "policy_version",
+        "expected_step_index",
+        "action"
+      ],
+      "additionalProperties": true
+    },
+    "StepReply": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "before_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "after_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "episode_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation"
+        },
+        "execution": {
+          "$ref": "#/$defs/Execution"
+        },
+        "privileged": {
+          "$ref": "#/$defs/Privileged"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/Lifecycle"
+        },
+        "diagnostics": {
+          "type": "object",
+          "properties": {
+            "image_valid": {
+              "type": "boolean"
+            },
+            "action_applied": {
+              "enum": [
+                true,
+                false,
+                "unknown"
+              ]
+            },
+            "timings": {
+              "type": "object"
+            },
+            "simulator_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "image_valid",
+            "action_applied",
+            "timings",
+            "simulator_version"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id",
+        "attempt_id",
+        "group_id",
+        "member_id",
+        "policy_version",
+        "before_step",
+        "after_step",
+        "episode_step",
+        "observation",
+        "execution",
+        "privileged",
+        "lifecycle",
+        "diagnostics"
+      ],
+      "additionalProperties": true
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "action_applied": {
+              "enum": [
+                true,
+                false,
+                "unknown"
+              ]
+            },
+            "attempt_valid": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "retryable",
+            "action_applied",
+            "attempt_valid"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

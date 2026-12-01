@@ -75,11 +75,11 @@ Each launcher accepts its JSON config as the first argument, for example `./scri
 - Use the same navigation environments and action normalization across stages. Choose a new `components` path when changing the data or normalization so the warm-up launcher fits matching motion templates.
 - Set joint training’s `motion_prediction_head_path` to the exported head directory and `motion_prior_path` to its `prior.json`. The loader verifies the Base and prediction-head checksums.
 
-## Inference and evaluation
+## Inference, evaluation and reinforcement learning
 
 Use `--checkpoint outputs/AeroBrain` with `python -m inference` or `python -m evaluation`.
 
-See the [navigation runtime guide](docs/navigation.md) for single-image action prediction and closed-loop simulator evaluation.
+See the [navigation runtime guide](docs/navigation.md) for single-image action prediction, closed-loop simulator evaluation and online Flow-GRPO training.
 
 ## Citation
 

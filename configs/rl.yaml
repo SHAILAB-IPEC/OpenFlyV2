@@ -1,0 +1,47 @@
+# Real single-scene feasibility run. Supply audited manifest, worker registry,
+# and Gaussian/no-APC checkpoint on the command line. No torchrun required.
+version: 1
+profile: smoke
+deployment: single_gpu
+seed: 42
+manifest: null
+workers: null
+base_checkpoint: null
+smoke_env_ids: [env_gs_sjtu01]
+group_size: 4
+worlds_per_gpu: 1     # Active simulator worlds per render GPU
+parallel_members: 1   # Concurrent rollout sessions per world (1–4)
+rollout_actor_ranks: 1
+rollout_actor_rank_ids: [0]
+rollout_assignment: scene_shards
+actor_max_batch: 1
+actor_batch_wait_seconds: 0
+horizon: 12
+execute_horizon: 12
+task_profile: full_task
+budget_steps: 24
+stop_threshold: 0.7
+cpu_threads_per_rank: 2
+rpc_timeout_seconds: 30
+distributed_timeout_seconds: 120
+sde:
+  kernel: euler
+  steps: 2
+  eta: 0.05
+grpo:
+  expert_lr: 4.0e-08
+  clip: 0.1
+  epochs: 2
+  beta_flow: 0.03
+  grad_norm: 1.0
+  old_logprob_tolerance: 0.01
+  last_transition_mask: none
+  mask_kl: false
+  context_cache_gb: 0.0
+reward:
+  version: navigation_pqc_v1
+  goal_radius: 25.0
+  time_cost: 0.005
+  recovery_weight: 0.0
+  recovery_window: 16
+  recovery_min_progress: 1.0

@@ -1,0 +1,1253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aeroloop:rl_env_v1",
+  "title": "airbrain_aeroloop_rl_v1",
+  "$defs": {
+    "Action": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "enum": [
+            0,
+            1
+          ]
+        }
+      ],
+      "minItems": 5,
+      "maxItems": 5,
+      "allOf": [
+        {
+          "if": {
+            "prefixItems": [
+              {},
+              {},
+              {},
+              {},
+              {
+                "const": 1
+              }
+            ]
+          },
+          "then": {
+            "prefixItems": [
+              {
+                "const": 0
+              },
+              {
+                "const": 0
+              },
+              {
+                "const": 0
+              },
+              {
+                "const": 0
+              },
+              {
+                "const": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Camera": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "yaw": {
+          "type": "number"
+        },
+        "pitch": {
+          "type": "number"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fov": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "position",
+        "yaw",
+        "pitch",
+        "roll",
+        "width",
+        "height",
+        "fov",
+        "metadata"
+      ],
+      "additionalProperties": false
+    },
+    "Observation": {
+      "type": "object",
+      "properties": {
+        "images_base64": {
+          "type": "object",
+          "properties": {
+            "front": {
+              "type": "string",
+              "contentEncoding": "base64",
+              "contentMediaType": "image/png"
+            }
+          },
+          "required": [
+            "front"
+          ],
+          "additionalProperties": false
+        },
+        "relative_state": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "frame_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "camera_spec": {
+          "$ref": "#/$defs/Camera"
+        }
+      },
+      "required": [
+        "images_base64",
+        "relative_state",
+        "instruction",
+        "frame_id",
+        "camera_spec"
+      ],
+      "additionalProperties": false
+    },
+    "Execution": {
+      "type": "object",
+      "properties": {
+        "requested_action": {
+          "$ref": "#/$defs/Action"
+        },
+        "executed_action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pose_before": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "pose_after": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "pose_source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "requested_action",
+        "executed_action",
+        "pose_before",
+        "pose_after",
+        "pose_source"
+      ],
+      "additionalProperties": false
+    },
+    "Privileged": {
+      "type": "object",
+      "properties": {
+        "target_geometry": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "position": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "frame": {
+                  "const": "world"
+                },
+                "unit": {
+                  "const": "wire_length"
+                }
+              },
+              "required": [
+                "id",
+                "position",
+                "frame",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endpoint": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "position": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "frame": {
+                  "const": "world"
+                },
+                "unit": {
+                  "const": "wire_length"
+                }
+              },
+              "required": [
+                "position",
+                "frame",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ordered_targets": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "position": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "frame": {
+                    "const": "world"
+                  },
+                  "unit": {
+                    "const": "wire_length"
+                  }
+                },
+                "required": [
+                  "id",
+                  "position",
+                  "frame",
+                  "unit"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stage_evidence": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distance_components": {
+          "type": "object",
+          "properties": {
+            "endpoint_xy": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "target_building_xy": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "target_surface": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "endpoint_xy",
+            "target_building_xy",
+            "target_surface"
+          ],
+          "additionalProperties": false
+        },
+        "collision_this_step": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "collision_ever": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "per_field_validity": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "per_field_source": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "target_geometry",
+        "endpoint",
+        "ordered_targets",
+        "stage_evidence",
+        "distance_components",
+        "collision_this_step",
+        "collision_ever",
+        "per_field_validity",
+        "per_field_source"
+      ],
+      "additionalProperties": false
+    },
+    "Lifecycle": {
+      "type": "object",
+      "properties": {
+        "task_terminated": {
+          "type": "boolean"
+        },
+        "task_truncated": {
+          "type": "boolean"
+        },
+        "rollout_complete": {
+          "type": "boolean"
+        },
+        "terminal_reason": {
+          "enum": [
+            null,
+            "stop",
+            "collision",
+            "task_timeout",
+            "probe_end"
+          ]
+        }
+      },
+      "required": [
+        "task_terminated",
+        "task_truncated",
+        "rollout_complete",
+        "terminal_reason"
+      ],
+      "additionalProperties": false
+    },
+    "Diagnostics": {
+      "type": "object",
+      "properties": {
+        "image_valid": {
+          "type": "boolean"
+        },
+        "action_applied": {
+          "enum": [
+            true,
+            false,
+            "unknown"
+          ]
+        },
+        "timings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "simulator_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "image_valid",
+        "action_applied",
+        "timings",
+        "simulator_version"
+      ],
+      "additionalProperties": false
+    },
+    "Coordinate": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "body_axes": {
+          "const": "FLU"
+        },
+        "yaw_unit": {
+          "const": "radian"
+        },
+        "length_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_to_wire_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wire_to_renderer_transform": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "body_axes",
+        "yaw_unit",
+        "length_unit",
+        "dataset_to_wire_scale",
+        "wire_to_renderer_transform"
+      ],
+      "additionalProperties": false
+    },
+    "Anchor": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "episode_start"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "replay_prefix"
+            },
+            "prefix_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prefix_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "mode",
+            "prefix_ref",
+            "prefix_sha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Perturbation": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "at": {
+              "const": "anchor"
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "action": {
+              "$ref": "#/$defs/Action"
+            },
+            "frame": {
+              "const": "body_FLU"
+            },
+            "actions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {
+                "$ref": "#/$defs/Action"
+              }
+            }
+          },
+          "required": [
+            "at",
+            "seed",
+            "frame"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": [
+                "action"
+              ],
+              "not": {
+                "required": [
+                  "actions"
+                ]
+              }
+            },
+            {
+              "required": [
+                "actions"
+              ],
+              "not": {
+                "required": [
+                  "action"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "CreateRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "env_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_config_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "required_schema_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "env_id",
+        "required_config_hash",
+        "required_schema_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "CloseRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id"
+      ],
+      "additionalProperties": false
+    },
+    "ResetRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "env_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_manifest_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reward_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment_seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "task_profile": {
+          "enum": [
+            "full_task",
+            "approach_task",
+            "probe"
+          ]
+        },
+        "budget_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "anchor": {
+          "$ref": "#/$defs/Anchor"
+        },
+        "perturbation_spec": {
+          "$ref": "#/$defs/Perturbation"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "env_id",
+        "task_id",
+        "task_manifest_ref",
+        "group_id",
+        "member_id",
+        "policy_version",
+        "reward_version",
+        "environment_seed",
+        "policy_seed",
+        "task_profile",
+        "budget_steps",
+        "anchor",
+        "perturbation_spec"
+      ],
+      "additionalProperties": false
+    },
+    "StepRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_step_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "action": {
+          "$ref": "#/$defs/Action"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id",
+        "attempt_id",
+        "group_id",
+        "member_id",
+        "policy_version",
+        "expected_step_index",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "Capabilities": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "schema_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "supported_task_profiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "worker_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "env_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "simulator_backend": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "env_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "asset_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_active_sessions": {
+          "const": 1
+        },
+        "coordinate_contract": {
+          "$ref": "#/$defs/Coordinate"
+        },
+        "sensors": {
+          "type": "object"
+        },
+        "anchor_modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "determinism": {
+          "type": "object"
+        },
+        "verification_status": {
+          "enum": [
+            "mock",
+            "unverified",
+            "verified"
+          ]
+        }
+      },
+      "required": [
+        "contract_version",
+        "schema_sha256",
+        "supported_task_profiles",
+        "worker_id",
+        "env_id",
+        "scene_id",
+        "simulator_backend",
+        "config_hash",
+        "env_hash",
+        "asset_hash",
+        "max_active_sessions",
+        "coordinate_contract",
+        "sensors",
+        "anchor_modes",
+        "determinism",
+        "verification_status"
+      ],
+      "additionalProperties": false
+    },
+    "CreateReply": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capabilities": {
+          "$ref": "#/$defs/Capabilities"
+        },
+        "config_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id",
+        "capabilities",
+        "config_hash"
+      ],
+      "additionalProperties": false
+    },
+    "CloseReply": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "closed": {
+          "const": true
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id",
+        "closed"
+      ],
+      "additionalProperties": false
+    },
+    "StepReply": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "before_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "after_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "episode_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation"
+        },
+        "execution": {
+          "$ref": "#/$defs/Execution"
+        },
+        "privileged": {
+          "$ref": "#/$defs/Privileged"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/Lifecycle"
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/Diagnostics"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id",
+        "attempt_id",
+        "group_id",
+        "member_id",
+        "policy_version",
+        "before_step",
+        "after_step",
+        "episode_step",
+        "observation",
+        "execution",
+        "privileged",
+        "lifecycle",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "ReplayRecord": {
+      "type": "object",
+      "properties": {
+        "episode_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation"
+        },
+        "execution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Execution"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "privileged": {
+          "$ref": "#/$defs/Privileged"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/Lifecycle"
+        }
+      },
+      "required": [
+        "episode_step",
+        "observation",
+        "execution",
+        "privileged",
+        "lifecycle"
+      ],
+      "additionalProperties": false
+    },
+    "ResetReply": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anchor_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "effective_budget_steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation": {
+          "$ref": "#/$defs/Observation"
+        },
+        "privileged": {
+          "$ref": "#/$defs/Privileged"
+        },
+        "episode_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rollout_step": {
+          "const": 0
+        },
+        "replay_trace": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReplayRecord"
+          }
+        },
+        "provenance": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "session_id",
+        "attempt_id",
+        "group_id",
+        "member_id",
+        "policy_version",
+        "anchor_fingerprint",
+        "effective_budget_steps",
+        "observation",
+        "privileged",
+        "episode_step",
+        "rollout_step",
+        "replay_trace",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "ErrorReply": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "airbrain_aeroloop_rl_v1"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "action_applied": {
+              "enum": [
+                true,
+                false,
+                "unknown"
+              ]
+            },
+            "attempt_valid": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "retryable",
+            "action_applied",
+            "attempt_valid"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Capabilities"
+    },
+    {
+      "$ref": "#/$defs/CreateRequest"
+    },
+    {
+      "$ref": "#/$defs/CreateReply"
+    },
+    {
+      "$ref": "#/$defs/CloseRequest"
+    },
+    {
+      "$ref": "#/$defs/CloseReply"
+    },
+    {
+      "$ref": "#/$defs/ResetRequest"
+    },
+    {
+      "$ref": "#/$defs/ResetReply"
+    },
+    {
+      "$ref": "#/$defs/StepRequest"
+    },
+    {
+      "$ref": "#/$defs/StepReply"
+    },
+    {
+      "$ref": "#/$defs/ErrorReply"
+    }
+  ]
+}
