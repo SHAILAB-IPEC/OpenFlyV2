@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenFlyV2: An Onboard Vision-Language-Action Model for Aerial Perception and Navigation</title>
+  <meta name="description" content="OpenFlyV2 is a 1B-parameter vision-language-action model that understands aerial scenes and flies a real drone fully onboard, transferring zero-shot from simulation.">
+  <link rel="canonical" href="https://shailab-ipec.github.io/OpenFlyV2/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenFlyV2">
+  <meta property="og:url" content="https://shailab-ipec.github.io/OpenFlyV2/">
+  <meta property="og:title" content="OpenFlyV2: An onboard vision-language-action model for aerial perception and navigation">
+  <meta property="og:description" content="One 1B-parameter model for aerial understanding and closed-loop flight, running fully onboard a Jetson Orin NX.">
+  <meta property="og:image" content="https://shailab-ipec.github.io/OpenFlyV2/assets/images/flight_0003_poster.jpg">
+  <meta property="og:image:alt" content="Aerial view from the OpenFlyV2 drone flying over a university campus">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenFlyV2: An onboard vision-language-action model for aerial perception and navigation">
+  <meta name="twitter:description" content="One 1B-parameter model for aerial understanding and closed-loop flight, running fully onboard a Jetson Orin NX.">
+  <meta name="twitter:image" content="https://shailab-ipec.github.io/OpenFlyV2/assets/images/flight_0003_poster.jpg">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fbbf24' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>OpenFlyV2</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#flight">Real-world flight</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#environments">Environments</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Citation</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. Title block -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Onboard vision-language-action model for aerial robots</p>
+      <h1 class="title"><span class="accent">OpenFlyV2</span>: An onboard <span class="nowrap">vision-language-action</span> model for aerial perception and navigation</h1>
+
+      <p class="authors">
+        <span>Junli&nbsp;Liu<sup>1,2</sup></span>
+        <span>Zhongrui&nbsp;You<sup>1,3</sup></span>
+        <span>Chenhui&nbsp;Li<sup>1</sup></span>
+        <span>Zhen&nbsp;Li<sup>1,4</sup></span><br>
+        <span>Yuyang&nbsp;Tian<sup>1,6</sup></span>
+        <span>Qizhen&nbsp;Chen<sup>1,5</sup></span>
+        <span>Delin&nbsp;Qu<sup>1</sup></span>
+        <span>Haoming&nbsp;Song<sup>1,4</sup></span><br>
+        <span>Dong&nbsp;Wang<sup>1</sup></span>
+        <span>Zhigang&nbsp;Wang<sup>1</sup></span>
+        <span>Bin&nbsp;Zhao<sup>1,2</sup></span>
+      </p>
+      <p class="affils">
+        <span><sup>1</sup>Shanghai Artificial Intelligence Laboratory</span>
+        <span><sup>2</sup>Northwestern Polytechnical University</span>
+        <span><sup>3</sup>Beihang University</span>
+        <span><sup>4</sup>Shanghai Jiao Tong University</span>
+        <span><sup>5</sup>Zhejiang University</span>
+        <span><sup>6</sup>University of Science and Technology of China</span>
+      </p>
+
+      <div class="links">
+        <a class="btn" href="https://arxiv.org/pdf/2610.39287" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M8 9h8 M8 13h8 M8 17h5" /></svg>arXiv</a>
+        <a class="btn" href="https://github.com/SHAILAB-IPEC/OpenFlyV2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5 M16 7l5 5-5 5" /></svg>Code</a>
+        <a class="btn is-primary" href="https://huggingface.co/datasets/IPEC-COMMUNITY/AeroBrain" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0z M4 6c0 2 16 2 16 0 M4 12c0 2 16 2 16 0" /></svg>Dataset</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Real-world flight video -->
+  <section class="section" id="flight">
+    <div class="wrap wide">
+      <div class="section-head">
+        <h2>Zero-shot real-world flight</h2>
+        <p class="lede">Every computation runs on the aircraft: a DJI M30T carrying an NVIDIA Jetson Orin NX. The policy was trained only in simulation and had never seen real flight data.</p>
+      </div>
+
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Real-world flights">
+        <div class="track">
+          <figure class="player slide" role="group" aria-roledescription="slide" aria-label="Flight 1 of 4">
+            <div class="frame">
+              <video src="https://github.com/SHAILAB-IPEC/OpenFlyV2/releases/download/site-media/openflyv2_flight_0003.mp4" poster="assets/images/flight_0003_poster.jpg"
+                     controls muted playsinline preload="metadata"></video>
+              <p class="speed"><span><i class="dot"></i>Real time (1×)</span><span>Max speed 5&nbsp;m/s</span></p>
+            </div>
+            <div class="instr-text">
+              <span>Instruction</span>
+              <p>Head forward toward the U-shaped white building with red brick ends and a curved glass front, where cars are parked nearby; it’s centered at the top of your view.</p>
+              <p>Then, gently turn right and continue straight ahead to reach the white building adorned with rooftop tanks and satellite dishes, nestled beside lush green trees.</p>
+            </div>
+            <figcaption>
+              Onboard camera, with a chase drone's view in the inset; the box marks the OpenFlyV2 drone. The on-screen text is the instruction given to the model, with its grammar lightly edited.
+            </figcaption>
+          </figure>
+
+          <figure class="player slide" role="group" aria-roledescription="slide" aria-label="Flight 2 of 4">
+            <div class="frame">
+              <video src="https://github.com/SHAILAB-IPEC/OpenFlyV2/releases/download/site-media/openflyv2_flight_0066.mp4" poster="assets/images/flight_0066_poster.jpg"
+                     controls muted playsinline preload="none"></video>
+              <p class="speed"><span><i class="dot"></i>Real time (1×)</span><span>Max speed 5&nbsp;m/s</span></p>
+            </div>
+            <div class="instr-text">
+              <span>Instruction</span>
+              <p>Move forward toward the white angular building with a large dark flat roof and several tapered towers, accented by red trim and nestled among green trees beside the lake—it’s positioned at the center of your view.</p>
+            </div>
+            <figcaption>
+              Onboard camera. The on-screen text is the exact instruction given to the model.
+            </figcaption>
+          </figure>
+
+          <figure class="player slide" role="group" aria-roledescription="slide" aria-label="Flight 3 of 4">
+            <div class="frame">
+              <video src="https://github.com/SHAILAB-IPEC/OpenFlyV2/releases/download/site-media/openflyv2_flight_0083.mp4" poster="assets/images/flight_0083_poster.jpg"
+                     controls muted playsinline preload="none"></video>
+              <p class="speed"><span><i class="dot"></i>Real time (1×)</span><span>Max speed 5&nbsp;m/s</span></p>
+            </div>
+            <div class="instr-text">
+              <span>Instruction</span>
+              <p>Go straight ahead to the red building; there’s a huge clock on top of it.</p>
+            </div>
+            <figcaption>
+              Onboard camera. The on-screen text is the exact instruction given to the model.
+            </figcaption>
+          </figure>
+
+          <figure class="player slide" role="group" aria-roledescription="slide" aria-label="Flight 4 of 4">
+            <div class="frame">
+              <video src="https://github.com/SHAILAB-IPEC/OpenFlyV2/releases/download/site-media/openflyv2_flight_0100.mp4" poster="assets/images/flight_0100_poster.jpg"
+                     controls muted playsinline preload="none"></video>
+              <p class="speed"><span><i class="dot"></i>Real time (1×)</span><span>Max speed 5&nbsp;m/s</span></p>
+            </div>
+            <div class="instr-text">
+              <span>Instruction</span>
+              <p>Go straight until you reach a massive building dominated by the color red; it also features a white entrance and white windows.</p>
+              <p>Then turn slightly left to the building shaped like the letter H.</p>
+            </div>
+            <figcaption>
+              Onboard camera. The on-screen text is the instruction given to the model, with its grammar lightly edited.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="carousel-nav">
+          <button class="cbtn" type="button" data-dir="-1" aria-label="Previous flight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <div class="dots" role="group" aria-label="Choose a flight">
+            <button type="button" aria-label="Flight 1"></button>
+            <button type="button" aria-label="Flight 2"></button>
+            <button type="button" aria-label="Flight 3"></button>
+            <button type="button" aria-label="Flight 4"></button>
+          </div>
+          <span class="count" aria-live="polite">1 / 4</span>
+          <button class="cbtn" type="button" data-dir="1" aria-label="Next flight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+        </div>
+      </div>
+
+      <ul class="facts">
+        <li><strong>1B</strong><span>parameters, one checkpoint</span></li>
+        <li><strong>10&nbsp;Hz</strong><span>12-waypoint action chunks</span></li>
+        <li><strong>Orin&nbsp;NX</strong><span>fully onboard inference</span></li>
+        <li><strong>53%</strong><span>success over 300 real-world trials</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Abstract -->
+  <section class="section" id="abstract">
+    <div class="wrap">
+      <h2>Abstract</h2>
+      <p class="abstract">Human cognition flexibly draws on a shared perceptual foundation to understand environments, attend to referenced entities, reason about spatial relationships, and act. Endowing aerial robots with an analogous functional organization remains challenging, as existing systems are often specialized for individual capabilities, dependent on offboard computation, or unable to sustain closed-loop operation on resource-constrained platforms. We present OpenFlyV2, a unified onboard vision-language-action architecture that uses a shared vision-language representation to support semantic understanding, language-grounded perception, spatial reasoning, and continuous aerial control within a single model. A compact action expert converts the shared multimodal context into short-horizon flight waypoints, while motion-aware temporal memory and action priors reduce the computational cost of closed-loop execution. We construct <span class="nowrap">OpenFlyV2-130K</span>, a simulation-based dataset comprising approximately 70,000 navigation trajectories and 60,000 vision-language instruction–response pairs. OpenFlyV2 generates action chunks, each comprising 12 waypoints, entirely onboard at 10 Hz using an NVIDIA Jetson Orin NX. It transfers zero-shot from simulation to physical quadrotor flight, achieving a 53% navigation success rate in 300 trials across 10 real-world environments without real-world aerial training data. Extensive results demonstrate that broad vision-language competence and continuous closed-loop flight can coexist within a single model on a resource-constrained aerial platform.</p>
+    </div>
+  </section>
+
+  <!-- 4. Method -->
+  <section class="section" id="method">
+    <div class="wrap wide">
+      <div class="section-head">
+        <h2>One model, from pixels to waypoints</h2>
+        <p class="lede">A shared vision-language representation serves both language answers and flight. A compact action expert turns it into short-horizon waypoints, and the whole loop runs on the aircraft.</p>
+      </div>
+
+      <figure class="overview">
+        <a href="assets/images/overview.webp" target="_blank" rel="noopener" aria-label="Open the overview figure at full resolution">
+          <img src="assets/images/overview.webp" alt="OpenFlyV2 overview. A: language instructions or questions and an image sequence feed a vision-language backbone with motion-aware temporal memory and an action expert, which outputs language answers or short-horizon flight waypoints executed in closed loop. B: one model handles semantic understanding, visual grounding, spatial reasoning and navigation. C: trained only on simulation data, about 70,000 navigation trajectories and 60,000 vision-language pairs from 13 environments, then deployed zero-shot in the real world. D: runs onboard a DJI M30T with a Jetson Orin NX at 10 Hz."
+               width="3200" height="1800" loading="lazy" decoding="async">
+        </a>
+        <figcaption>Overview of OpenFlyV2. Tap or click the figure to open it at full resolution.</figcaption>
+      </figure>
+
+      <ul class="pillars">
+        <li>
+          <h3>Vision-language backbone</h3>
+          <p>One shared multimodal representation supports semantic understanding, language-grounded perception and spatial reasoning, and answers questions in natural language.</p>
+        </li>
+        <li>
+          <h3>Action expert</h3>
+          <p>Converts the shared context into action chunks of 12 waypoints, guided by action priors, for continuous closed-loop control.</p>
+        </li>
+        <li>
+          <h3>Motion-aware temporal memory</h3>
+          <p>Carries context across the image sequence while cutting the compute cost of closed-loop execution, so the model runs at 10&nbsp;Hz on a Jetson Orin NX.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Environments -->
+  <section class="section" id="environments">
+    <div class="wrap wide">
+      <div class="section-head">
+        <h2>13 simulation environments</h2>
+        <p class="lede">Four AirSim maps, two Unreal Engine cities and seven 3D Gaussian Splatting reconstructions of real campuses and post-disaster ruins, covering 254.81&nbsp;km². The same scenes supply both the navigation and the question-answering data.</p>
+      </div>
+
+      <figure class="player env-demo">
+        <video src="https://github.com/SHAILAB-IPEC/OpenFlyV2/releases/download/site-media/openflyv2_env_demo.mp4" poster="assets/images/env_demo_poster.jpg?v=2"
+               controls muted loop playsinline preload="none" data-autoplay></video>
+        <figcaption>
+          <span class="chip"><i class="dot"></i>Fly-through</span>
+          Eleven of the environments, from AirSim and Unreal Engine cities to 3DGS campus reconstructions. The two GS Ruins scenes are not shown.
+        </figcaption>
+      </figure>
+
+      <p class="legend-note center"><span class="tag">Held out</span> Excluded from all training and used to test generalization to unseen environments.</p>
+      <div class="env-group">
+        <h3>AirSim <span>4 environments · Unreal Engine maps</span></h3>
+        <ul class="env-grid">
+          <li class="env-card"><img src="assets/images/env/airsim-16.jpg" alt="AirSim 16 environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>AirSim 16</span><span class="tag">Held out</span></div></li>
+          <li class="env-card"><img src="assets/images/env/airsim-18.jpg" alt="AirSim 18 environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>AirSim 18</span></div></li>
+          <li class="env-card"><img src="assets/images/env/airsim-26.jpg" alt="AirSim 26 environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>AirSim 26</span></div></li>
+          <li class="env-card"><img src="assets/images/env/airsim-sh.jpg" alt="AirSim SH environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>AirSim SH</span></div></li>
+        </ul>
+      </div>
+      <div class="env-group">
+        <h3>Unreal Engine cities <span>2 environments · engine-authored city scenes</span></h3>
+        <ul class="env-grid">
+          <li class="env-card"><img src="assets/images/env/ue-big-city.jpg" alt="UE Big City environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>UE Big City</span><span class="tag">Held out</span></div></li>
+          <li class="env-card"><img src="assets/images/env/ue-small-city.jpg" alt="UE Small City environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>UE Small City</span></div></li>
+        </ul>
+      </div>
+      <div class="env-group">
+        <h3>3D Gaussian Splatting <span>7 environments · reconstructions of real campuses and post-disaster ruins</span></h3>
+        <ul class="env-grid">
+          <li class="env-card"><img src="assets/images/env/gs-ecust.jpg" alt="GS ECUST environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>GS ECUST</span></div></li>
+          <li class="env-card"><img src="assets/images/env/gs-nwpu-01.jpg" alt="GS NWPU 01 environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>GS NWPU 01</span><span class="tag">Held out</span></div></li>
+          <li class="env-card"><img src="assets/images/env/gs-nwpu-02.jpg" alt="GS NWPU 02 environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>GS NWPU 02</span></div></li>
+          <li class="env-card"><img src="assets/images/env/gs-sjtu-01.jpg" alt="GS SJTU 01 environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>GS SJTU 01</span></div></li>
+          <li class="env-card"><img src="assets/images/env/gs-sjtu-02.jpg" alt="GS SJTU 02 environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>GS SJTU 02</span></div></li>
+          <li class="env-card"><img src="assets/images/env/gs-ruins-01.jpg" alt="GS Ruins 01 environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>GS Ruins 01</span></div></li>
+          <li class="env-card"><img src="assets/images/env/gs-ruins-02.jpg" alt="GS Ruins 02 environment" width="720" height="391" loading="lazy"><div class="env-meta"><span>GS Ruins 02</span><span class="tag">Held out</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Dataset -->
+  <section class="section" id="dataset">
+    <div class="wrap wide">
+      <div class="section-head">
+        <h2>OpenFlyV2-130K dataset</h2>
+        <p class="lede">72,352 language-conditioned navigation trajectories and 60,006 visual question–answer pairs, rendered in the 13 environments. Instructions and answers were generated automatically and then checked by 200 human annotators; only samples that passed verification are included.</p>
+        <div class="links"><a class="btn is-primary" href="https://huggingface.co/datasets/IPEC-COMMUNITY/AeroBrain" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0z M4 6c0 2 16 2 16 0 M4 12c0 2 16 2 16 0" /></svg>Download on Hugging Face</a></div>
+      </div>
+
+      <p class="hint">Hover or tap a segment, or a name in the legend, to see its share.</p>
+      <div class="ds-grid">
+        <div class="card donut-card">
+          <div class="card-head"><h3>Navigation trajectories</h3><p><strong>72,352</strong> trajectories</p></div>
+          <div class="donut-layout">
+            <div class="donut-wrap">
+              <svg class="donut" viewBox="-112 -112 224 224" aria-label="Navigation trajectories by share">
+                <path class="slice" d="M0.00 -100.00A100 100 0 0 1 53.44 -84.52L33.13 -52.41A62 62 0 0 0 0.00 -62.00Z" fill="#9ed0ff" style="--dx:1.95px;--dy:-6.72px" tabindex="0" role="img" aria-label="AirSim 16: 9.0%, 6,492 trajectories" data-name="AirSim 16" data-share="9.0%" data-detail="6,492 trajectories"></path>
+                <path class="slice" d="M53.44 -84.52A100 100 0 0 1 99.09 -13.49L61.43 -8.36A62 62 0 0 0 33.13 -52.41Z" fill="#81b2e4" style="--dx:5.89px;--dy:-3.78px" tabindex="0" role="img" aria-label="AirSim 18: 13.9%, 10,038 trajectories" data-name="AirSim 18" data-share="13.9%" data-detail="10,038 trajectories"></path>
+                <path class="slice" d="M99.09 -13.49A100 100 0 0 1 37.03 92.89L22.96 57.59A62 62 0 0 0 61.43 -8.36Z" fill="#6594c5" style="--dx:6.05px;--dy:3.53px" tabindex="0" role="img" aria-label="AirSim 26: 21.1%, 15,278 trajectories" data-name="AirSim 26" data-share="21.1%" data-detail="15,278 trajectories"></path>
+                <path class="slice" d="M37.03 92.89A100 100 0 0 1 -25.14 96.79L-15.59 60.01A62 62 0 0 0 22.96 57.59Z" fill="#4978a7" style="--dx:0.44px;--dy:6.99px" tabindex="0" role="img" aria-label="AirSim SH: 10.1%, 7,294 trajectories" data-name="AirSim SH" data-share="10.1%" data-detail="7,294 trajectories"></path>
+                <path class="slice" d="M-25.14 96.79A100 100 0 0 1 -68.64 72.73L-42.55 45.09A62 62 0 0 0 -15.59 60.01Z" fill="#ece2db" style="--dx:-3.39px;--dy:6.13px" tabindex="0" role="img" aria-label="UE Big City: 8.0%, 5,785 trajectories" data-name="UE Big City" data-share="8.0%" data-detail="5,785 trajectories"></path>
+                <path class="slice" d="M-68.64 72.73A100 100 0 0 1 -92.55 37.87L-57.38 23.48A62 62 0 0 0 -42.55 45.09Z" fill="#a69c95" style="--dx:-5.77px;--dy:3.96px" tabindex="0" role="img" aria-label="UE Small City: 6.8%, 4,904 trajectories" data-name="UE Small City" data-share="6.8%" data-detail="4,904 trajectories"></path>
+                <path class="slice" d="M-92.55 37.87A100 100 0 0 1 -99.65 8.31L-61.79 5.15A62 62 0 0 0 -57.38 23.48Z" fill="#fad596" style="--dx:-6.81px;--dy:1.64px" tabindex="0" role="img" aria-label="GS ECUST: 4.9%, 3,515 trajectories" data-name="GS ECUST" data-share="4.9%" data-detail="3,515 trajectories"></path>
+                <path class="slice" d="M-99.65 8.31A100 100 0 0 1 -95.88 -28.41L-59.45 -17.61A62 62 0 0 0 -61.79 5.15Z" fill="#eabe71" style="--dx:-6.96px;--dy:-0.72px" tabindex="0" role="img" aria-label="GS NWPU 01: 5.9%, 4,275 trajectories" data-name="GS NWPU 01" data-share="5.9%" data-detail="4,275 trajectories"></path>
+                <path class="slice" d="M-95.88 -28.41A100 100 0 0 1 -77.87 -62.74L-48.28 -38.90A62 62 0 0 0 -59.45 -17.61Z" fill="#d9a649" style="--dx:-6.20px;--dy:-3.25px" tabindex="0" role="img" aria-label="GS NWPU 02: 6.2%, 4,492 trajectories" data-name="GS NWPU 02" data-share="6.2%" data-detail="4,492 trajectories"></path>
+                <path class="slice" d="M-77.87 -62.74A100 100 0 0 1 -47.98 -87.74L-29.75 -54.40A62 62 0 0 0 -48.28 -38.90Z" fill="#c49231" style="--dx:-4.49px;--dy:-5.37px" tabindex="0" role="img" aria-label="GS SJTU 01: 6.2%, 4,517 trajectories" data-name="GS SJTU 01" data-share="6.2%" data-detail="4,517 trajectories"></path>
+                <path class="slice" d="M-47.98 -87.74A100 100 0 0 1 -9.28 -99.57L-5.75 -61.73A62 62 0 0 0 -29.75 -54.40Z" fill="#ae7d11" style="--dx:-2.05px;--dy:-6.69px" tabindex="0" role="img" aria-label="GS SJTU 02: 6.5%, 4,692 trajectories" data-name="GS SJTU 02" data-share="6.5%" data-detail="4,692 trajectories"></path>
+                <path class="slice" d="M-9.28 -99.57A100 100 0 0 1 -4.18 -99.91L-2.59 -61.95A62 62 0 0 0 -5.75 -61.73Z" fill="#996900" style="--dx:-0.47px;--dy:-6.98px" tabindex="0" role="img" aria-label="GS Ruins 01: 0.8%, 589 trajectories" data-name="GS Ruins 01" data-share="0.8%" data-detail="589 trajectories"></path>
+                <path class="slice" d="M-4.18 -99.91A100 100 0 0 1 -0.00 -100.00L-0.00 -62.00A62 62 0 0 0 -2.59 -61.95Z" fill="#855600" style="--dx:-0.15px;--dy:-7.00px" tabindex="0" role="img" aria-label="GS Ruins 02: 0.7%, 481 trajectories" data-name="GS Ruins 02" data-share="0.7%" data-detail="481 trajectories"></path>
+              </svg>
+              <div class="donut-center" aria-live="polite" data-value="72,352" data-label="trajectories"><strong>72,352</strong><span>trajectories</span></div>
+            </div>
+            <ul class="legend grouped">
+              <li class="lg-head">AirSim</li>
+              <li><button type="button" data-i="0"><i style="background:#9ed0ff"></i>AirSim 16</button></li>
+              <li><button type="button" data-i="1"><i style="background:#81b2e4"></i>AirSim 18</button></li>
+              <li><button type="button" data-i="2"><i style="background:#6594c5"></i>AirSim 26</button></li>
+              <li><button type="button" data-i="3"><i style="background:#4978a7"></i>AirSim SH</button></li>
+              <li class="lg-head">Unreal Engine cities</li>
+              <li><button type="button" data-i="4"><i style="background:#ece2db"></i>UE Big City</button></li>
+              <li><button type="button" data-i="5"><i style="background:#a69c95"></i>UE Small City</button></li>
+              <li class="lg-head">3D Gaussian Splatting</li>
+              <li><button type="button" data-i="6"><i style="background:#fad596"></i>GS ECUST</button></li>
+              <li><button type="button" data-i="7"><i style="background:#eabe71"></i>GS NWPU 01</button></li>
+              <li><button type="button" data-i="8"><i style="background:#d9a649"></i>GS NWPU 02</button></li>
+              <li><button type="button" data-i="9"><i style="background:#c49231"></i>GS SJTU 01</button></li>
+              <li><button type="button" data-i="10"><i style="background:#ae7d11"></i>GS SJTU 02</button></li>
+              <li><button type="button" data-i="11"><i style="background:#996900"></i>GS Ruins 01</button></li>
+              <li><button type="button" data-i="12"><i style="background:#855600"></i>GS Ruins 02</button></li>
+            </ul>
+          </div>
+          <table class="sr-only"><caption>Navigation trajectories</caption><thead><tr><th>Name</th><th>Count</th><th>Share</th></tr></thead><tbody><tr><th scope="row">AirSim 16</th><td>6,492</td><td>8.97%</td></tr><tr><th scope="row">AirSim 18</th><td>10,038</td><td>13.87%</td></tr><tr><th scope="row">AirSim 26</th><td>15,278</td><td>21.12%</td></tr><tr><th scope="row">AirSim SH</th><td>7,294</td><td>10.08%</td></tr><tr><th scope="row">UE Big City</th><td>5,785</td><td>8.00%</td></tr><tr><th scope="row">UE Small City</th><td>4,904</td><td>6.78%</td></tr><tr><th scope="row">GS ECUST</th><td>3,515</td><td>4.86%</td></tr><tr><th scope="row">GS NWPU 01</th><td>4,275</td><td>5.91%</td></tr><tr><th scope="row">GS NWPU 02</th><td>4,492</td><td>6.21%</td></tr><tr><th scope="row">GS SJTU 01</th><td>4,517</td><td>6.24%</td></tr><tr><th scope="row">GS SJTU 02</th><td>4,692</td><td>6.48%</td></tr><tr><th scope="row">GS Ruins 01</th><td>589</td><td>0.81%</td></tr><tr><th scope="row">GS Ruins 02</th><td>481</td><td>0.66%</td></tr></tbody></table>
+        </div>
+        <div class="card donut-card">
+          <div class="card-head"><h3>Visual question answering</h3><p><strong>60,006</strong> question–answer pairs</p></div>
+          <div class="donut-layout">
+            <div class="donut-wrap">
+              <svg class="donut" viewBox="-112 -112 224 224" aria-label="Visual question answering by share">
+                <path class="slice" d="M0.00 -100.00A100 100 0 0 1 43.38 -90.10L26.89 -55.86A62 62 0 0 0 0.00 -62.00Z" fill="#dacfc3" style="--dx:1.56px;--dy:-6.82px" tabindex="0" role="img" aria-label="Color recognition: 7.1%, 4,285 question–answer pairs" data-name="Color recognition" data-share="7.1%" data-detail="4,285 question–answer pairs"></path>
+                <path class="slice" d="M43.38 -90.10A100 100 0 0 1 94.89 -31.56L58.83 -19.57A62 62 0 0 0 26.89 -55.86Z" fill="#679ecc" style="--dx:5.26px;--dy:-4.62px" tabindex="0" role="img" aria-label="Object description: 12.7%, 7,650 question–answer pairs" data-name="Object description" data-share="12.7%" data-detail="7,650 question–answer pairs"></path>
+                <path class="slice" d="M94.89 -31.56A100 100 0 0 1 78.22 62.30L48.50 38.63A62 62 0 0 0 58.83 -19.57Z" fill="#7b6f66" style="--dx:6.89px;--dy:1.22px" tabindex="0" role="img" aria-label="Distance estimation: 15.8%, 9,490 question–answer pairs" data-name="Distance estimation" data-share="15.8%" data-detail="9,490 question–answer pairs"></path>
+                <path class="slice" d="M78.22 62.30A100 100 0 0 1 -92.96 36.85L-57.64 22.85A62 62 0 0 0 48.50 38.63Z" fill="#f8bd2c" style="--dx:-1.03px;--dy:6.92px" tabindex="0" role="img" aria-label="Spatial relationship: 33.3%, 19,975 question–answer pairs" data-name="Spatial relationship" data-share="33.3%" data-detail="19,975 question–answer pairs"></path>
+                <path class="slice" d="M-92.96 36.85A100 100 0 0 1 -0.00 -100.00L-0.00 -62.00A62 62 0 0 0 -57.64 22.85Z" fill="#bb7234" style="--dx:-5.79px;--dy:-3.93px" tabindex="0" role="img" aria-label="Visual grounding: 31.0%, 18,606 question–answer pairs" data-name="Visual grounding" data-share="31.0%" data-detail="18,606 question–answer pairs"></path>
+              </svg>
+              <div class="donut-center" aria-live="polite" data-value="60,006" data-label="VQA pairs"><strong>60,006</strong><span>VQA pairs</span></div>
+            </div>
+            <ul class="legend">
+              <li><button type="button" data-i="0"><i style="background:#dacfc3"></i>Color recognition</button></li>
+              <li><button type="button" data-i="1"><i style="background:#679ecc"></i>Object description</button></li>
+              <li><button type="button" data-i="2"><i style="background:#7b6f66"></i>Distance estimation</button></li>
+              <li><button type="button" data-i="3"><i style="background:#f8bd2c"></i>Spatial relationship</button></li>
+              <li><button type="button" data-i="4"><i style="background:#bb7234"></i>Visual grounding</button></li>
+            </ul>
+          </div>
+          <table class="sr-only"><caption>Visual question answering</caption><thead><tr><th>Name</th><th>Count</th><th>Share</th></tr></thead><tbody><tr><th scope="row">Color recognition</th><td>4,285</td><td>7.14%</td></tr><tr><th scope="row">Object description</th><td>7,650</td><td>12.75%</td></tr><tr><th scope="row">Distance estimation</th><td>9,490</td><td>15.82%</td></tr><tr><th scope="row">Spatial relationship</th><td>19,975</td><td>33.29%</td></tr><tr><th scope="row">Visual grounding</th><td>18,606</td><td>31.01%</td></tr></tbody></table>
+          <p class="card-note">Spatial questions compare two objects by image position, distance from the camera, overlap or containment, and size. Grounding answers are boxes in image coordinates.</p>
+        </div>
+      </div>
+      <p class="note">The public release on Hugging Face leaves out the two GS Ruins environments for privacy reasons.</p>
+    </div>
+  </section>
+
+  <!-- 7. Results -->
+  <section class="section" id="results">
+    <div class="wrap wide">
+      <div class="section-head">
+        <h2>Results</h2>
+        <p class="lede">One 1B-parameter checkpoint, compared with general-purpose vision-language models on aerial understanding and with vision-language navigation methods in simulation, then flown on a real drone.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Aerial understanding</h3>
+        <p class="sub-lede">OpenFlyV2, with a 0.8B vision-language backbone, against three general-purpose models. 300 test examples per task and 1,000 for visual grounding. Hover or tap a bar for its value; axes that don't start at zero are marked with a break, as in the paper.</p>
+        <div class="metric-grid five">
+          <div class="card colchart">
+            <div class="card-head"><h4>Color recognition</h4><p>accuracy, % ↑</p></div>
+            <div class="plot is-truncated">
+              <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>65</b></span><span style="--y:40.00%"><b>75</b></span><span style="--y:80.00%"><b>85</b></span></div><svg class="axis-break" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 9 6 1M8 9l5-8"/></svg>
+              <ul class="cols" style="--n:4">
+                <li class="col" tabindex="0" style="--h:36.00%" aria-label="Qwen3.5-9B: 74" data-model="Qwen3.5-9B"><span class="bar"></span><span class="val">74</span><span class="lab">Qwen3.5-9B</span></li>
+                <li class="col" tabindex="0" style="--h:20.00%" aria-label="Gemini 3 Flash: 70" data-model="Gemini 3 Flash"><span class="bar"></span><span class="val">70</span><span class="lab">Gemini 3 Flash</span></li>
+                <li class="col" tabindex="0" style="--h:80.00%" aria-label="GPT-5.5: 85" data-model="GPT-5.5"><span class="bar"></span><span class="val">85</span><span class="lab">GPT-5.5</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:64.00%" aria-label="OpenFlyV2: 81" data-model="OpenFlyV2"><span class="bar"></span><span class="val">81</span><span class="lab">OpenFlyV2</span></li>
+              </ul>
+            </div>
+            <table class="sr-only"><caption>Color recognition (accuracy, % ↑)</caption><thead><tr><th>Model</th><th>Value</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-9B</th><td>74</td></tr><tr><th scope="row">Gemini 3 Flash</th><td>70</td></tr><tr><th scope="row">GPT-5.5</th><td>85</td></tr><tr><th scope="row">OpenFlyV2</th><td>81</td></tr></tbody></table>
+          </div>
+          <div class="card colchart">
+            <div class="card-head"><h4>Object description</h4><p>score out of 10 ↑</p></div>
+            <div class="plot is-truncated">
+              <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>6.0</b></span><span style="--y:40.00%"><b>6.2</b></span><span style="--y:80.00%"><b>6.4</b></span></div><svg class="axis-break" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 9 6 1M8 9l5-8"/></svg>
+              <ul class="cols" style="--n:4">
+                <li class="col" tabindex="0" style="--h:42.00%" aria-label="Qwen3.5-9B: 6.21" data-model="Qwen3.5-9B"><span class="bar"></span><span class="val">6.21</span><span class="lab">Qwen3.5-9B</span></li>
+                <li class="col" tabindex="0" style="--h:40.00%" aria-label="Gemini 3 Flash: 6.20" data-model="Gemini 3 Flash"><span class="bar"></span><span class="val">6.20</span><span class="lab">Gemini 3 Flash</span></li>
+                <li class="col" tabindex="0" style="--h:72.00%" aria-label="GPT-5.5: 6.36" data-model="GPT-5.5"><span class="bar"></span><span class="val">6.36</span><span class="lab">GPT-5.5</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:76.00%" aria-label="OpenFlyV2: 6.38" data-model="OpenFlyV2"><span class="bar"></span><span class="val">6.38</span><span class="lab">OpenFlyV2</span></li>
+              </ul>
+            </div>
+            <table class="sr-only"><caption>Object description (score out of 10 ↑)</caption><thead><tr><th>Model</th><th>Value</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-9B</th><td>6.21</td></tr><tr><th scope="row">Gemini 3 Flash</th><td>6.20</td></tr><tr><th scope="row">GPT-5.5</th><td>6.36</td></tr><tr><th scope="row">OpenFlyV2</th><td>6.38</td></tr></tbody></table>
+          </div>
+          <div class="card colchart">
+            <div class="card-head"><h4>Visual grounding</h4><p>Acc@0.5, % ↑</p></div>
+            <div class="plot is-truncated">
+              <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>55</b></span><span style="--y:33.33%"><b>70</b></span><span style="--y:66.67%"><b>85</b></span><span style="--y:100.00%"><b>100</b></span></div><svg class="axis-break" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 9 6 1M8 9l5-8"/></svg>
+              <ul class="cols" style="--n:4">
+                <li class="col" tabindex="0" style="--h:9.11%" aria-label="Qwen3.5-9B: 59.1" data-model="Qwen3.5-9B"><span class="bar"></span><span class="val">59.1</span><span class="lab">Qwen3.5-9B</span></li>
+                <li class="col" tabindex="0" style="--h:14.67%" aria-label="Gemini 3 Flash: 61.6" data-model="Gemini 3 Flash"><span class="bar"></span><span class="val">61.6</span><span class="lab">Gemini 3 Flash</span></li>
+                <li class="col" tabindex="0" style="--h:14.67%" aria-label="GPT-5.5: 61.6" data-model="GPT-5.5"><span class="bar"></span><span class="val">61.6</span><span class="lab">GPT-5.5</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:26.89%" aria-label="OpenFlyV2: 67.1" data-model="OpenFlyV2"><span class="bar"></span><span class="val">67.1</span><span class="lab">OpenFlyV2</span></li>
+              </ul>
+            </div>
+            <table class="sr-only"><caption>Visual grounding (Acc@0.5, % ↑)</caption><thead><tr><th>Model</th><th>Value</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-9B</th><td>59.1</td></tr><tr><th scope="row">Gemini 3 Flash</th><td>61.6</td></tr><tr><th scope="row">GPT-5.5</th><td>61.6</td></tr><tr><th scope="row">OpenFlyV2</th><td>67.1</td></tr></tbody></table>
+          </div>
+          <div class="card colchart">
+            <div class="card-head"><h4>Distance estimation</h4><p>relative error ↓</p></div>
+            <div class="plot is-truncated">
+              <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>0.2</b></span><span style="--y:28.57%"><b>0.4</b></span><span style="--y:57.14%"><b>0.6</b></span><span style="--y:85.71%"><b>0.8</b></span></div><svg class="axis-break" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 9 6 1M8 9l5-8"/></svg>
+              <ul class="cols" style="--n:4">
+                <li class="col" tabindex="0" style="--h:30.00%" aria-label="Qwen3.5-9B: 0.41" data-model="Qwen3.5-9B"><span class="bar"></span><span class="val">0.41</span><span class="lab">Qwen3.5-9B</span></li>
+                <li class="col" tabindex="0" style="--h:84.29%" aria-label="Gemini 3 Flash: 0.79" data-model="Gemini 3 Flash"><span class="bar"></span><span class="val">0.79</span><span class="lab">Gemini 3 Flash</span></li>
+                <li class="col" tabindex="0" style="--h:20.00%" aria-label="GPT-5.5: 0.34" data-model="GPT-5.5"><span class="bar"></span><span class="val">0.34</span><span class="lab">GPT-5.5</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:10.00%" aria-label="OpenFlyV2: 0.27" data-model="OpenFlyV2"><span class="bar"></span><span class="val">0.27</span><span class="lab">OpenFlyV2</span></li>
+              </ul>
+            </div>
+            <table class="sr-only"><caption>Distance estimation (relative error ↓)</caption><thead><tr><th>Model</th><th>Value</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-9B</th><td>0.41</td></tr><tr><th scope="row">Gemini 3 Flash</th><td>0.79</td></tr><tr><th scope="row">GPT-5.5</th><td>0.34</td></tr><tr><th scope="row">OpenFlyV2</th><td>0.27</td></tr></tbody></table>
+          </div>
+          <div class="card colchart">
+            <div class="card-head"><h4>Spatial reasoning</h4><p>score, % ↑</p></div>
+            <div class="plot is-truncated">
+              <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>70</b></span><span style="--y:50.00%"><b>80</b></span><span style="--y:100.00%"><b>90</b></span></div><svg class="axis-break" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 9 6 1M8 9l5-8"/></svg>
+              <ul class="cols" style="--n:4">
+                <li class="col" tabindex="0" style="--h:26.65%" aria-label="Qwen3.5-9B: 75.33" data-model="Qwen3.5-9B"><span class="bar"></span><span class="val">75.33</span><span class="lab">Qwen3.5-9B</span></li>
+                <li class="col" tabindex="0" style="--h:35.00%" aria-label="Gemini 3 Flash: 77.00" data-model="Gemini 3 Flash"><span class="bar"></span><span class="val">77.00</span><span class="lab">Gemini 3 Flash</span></li>
+                <li class="col" tabindex="0" style="--h:66.65%" aria-label="GPT-5.5: 83.33" data-model="GPT-5.5"><span class="bar"></span><span class="val">83.33</span><span class="lab">GPT-5.5</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:53.35%" aria-label="OpenFlyV2: 80.67" data-model="OpenFlyV2"><span class="bar"></span><span class="val">80.67</span><span class="lab">OpenFlyV2</span></li>
+              </ul>
+            </div>
+            <table class="sr-only"><caption>Spatial reasoning (score, % ↑)</caption><thead><tr><th>Model</th><th>Value</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-9B</th><td>75.33</td></tr><tr><th scope="row">Gemini 3 Flash</th><td>77.00</td></tr><tr><th scope="row">GPT-5.5</th><td>83.33</td></tr><tr><th scope="row">OpenFlyV2</th><td>80.67</td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="sub-head">
+          <div>
+            <h3>Navigation in simulation</h3>
+            <p class="sub-lede">Four open-source baselines trained on the same navigation data, evaluated on 800 episodes in seen and 300 in unseen environments. Success requires an explicit stop within 25&nbsp;m of the goal.</p>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Evaluation split">
+            <button type="button" role="radio" aria-checked="true" data-split="seen">Seen <span>800 episodes</span></button>
+            <button type="button" role="radio" aria-checked="false" data-split="unseen">Unseen <span>300 episodes</span></button>
+          </div>
+        </div>
+        <div class="metric-grid four" id="nav-results">
+          <div class="card colchart">
+            <div class="card-head"><h4>Success rate (SR)</h4><p>% ↑</p></div>
+            <div class="plot">
+              <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>0</b></span><span style="--y:50.00%"><b>40</b></span><span style="--y:100.00%"><b>80</b></span></div>
+              <ul class="cols" style="--n:5">
+                <li class="col" tabindex="0" style="--h:40.67%" aria-label="AeroVLA: 32.54" data-model="AeroVLA" data-seen="32.54" data-unseen="27.67" data-seen-h="40.67" data-unseen-h="34.59"><span class="bar"></span><span class="val">32.54</span><span class="lab">AeroVLA</span></li>
+                <li class="col" tabindex="0" style="--h:48.60%" aria-label="DualVLN: 38.88" data-model="DualVLN" data-seen="38.88" data-unseen="36.67" data-seen-h="48.60" data-unseen-h="45.84"><span class="bar"></span><span class="val">38.88</span><span class="lab">DualVLN</span></li>
+                <li class="col" tabindex="0" style="--h:34.29%" aria-label="OpenUAV: 27.43" data-model="OpenUAV" data-seen="27.43" data-unseen="23.00" data-seen-h="34.29" data-unseen-h="28.75"><span class="bar"></span><span class="val">27.43</span><span class="lab">OpenUAV</span></li>
+                <li class="col" tabindex="0" style="--h:33.90%" aria-label="OmniNav: 27.12" data-model="OmniNav" data-seen="27.12" data-unseen="24.64" data-seen-h="33.90" data-unseen-h="30.80"><span class="bar"></span><span class="val">27.12</span><span class="lab">OmniNav</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:78.60%" aria-label="OpenFlyV2: 62.88" data-model="OpenFlyV2" data-seen="62.88" data-unseen="52.67" data-seen-h="78.60" data-unseen-h="65.84"><span class="bar"></span><span class="val">62.88</span><span class="lab">OpenFlyV2</span></li>
+              </ul>
+            </div>
+            <table class="sr-only"><caption>Success rate (SR) (% ↑)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>32.54</td><td>27.67</td></tr><tr><th scope="row">DualVLN</th><td>38.88</td><td>36.67</td></tr><tr><th scope="row">OpenUAV</th><td>27.43</td><td>23.00</td></tr><tr><th scope="row">OmniNav</th><td>27.12</td><td>24.64</td></tr><tr><th scope="row">OpenFlyV2</th><td>62.88</td><td>52.67</td></tr></tbody></table>
+          </div>
+          <div class="card colchart">
+            <div class="card-head"><h4>Oracle success rate (OSR)</h4><p>% ↑</p></div>
+            <div class="plot">
+              <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>0</b></span><span style="--y:50.00%"><b>40</b></span><span style="--y:100.00%"><b>80</b></span></div>
+              <ul class="cols" style="--n:5">
+                <li class="col" tabindex="0" style="--h:43.75%" aria-label="AeroVLA: 35.00" data-model="AeroVLA" data-seen="35.00" data-unseen="33.33" data-seen-h="43.75" data-unseen-h="41.66"><span class="bar"></span><span class="val">35.00</span><span class="lab">AeroVLA</span></li>
+                <li class="col" tabindex="0" style="--h:62.50%" aria-label="DualVLN: 50.00" data-model="DualVLN" data-seen="50.00" data-unseen="51.67" data-seen-h="62.50" data-unseen-h="64.59"><span class="bar"></span><span class="val">50.00</span><span class="lab">DualVLN</span></li>
+                <li class="col" tabindex="0" style="--h:35.00%" aria-label="OpenUAV: 28.00" data-model="OpenUAV" data-seen="28.00" data-unseen="26.00" data-seen-h="35.00" data-unseen-h="32.50"><span class="bar"></span><span class="val">28.00</span><span class="lab">OpenUAV</span></li>
+                <li class="col" tabindex="0" style="--h:60.48%" aria-label="OmniNav: 48.38" data-model="OmniNav" data-seen="48.38" data-unseen="50.72" data-seen-h="60.48" data-unseen-h="63.40"><span class="bar"></span><span class="val">48.38</span><span class="lab">OmniNav</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:89.85%" aria-label="OpenFlyV2: 71.88" data-model="OpenFlyV2" data-seen="71.88" data-unseen="64.67" data-seen-h="89.85" data-unseen-h="80.84"><span class="bar"></span><span class="val">71.88</span><span class="lab">OpenFlyV2</span></li>
+              </ul>
+            </div>
+            <table class="sr-only"><caption>Oracle success rate (OSR) (% ↑)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>35.00</td><td>33.33</td></tr><tr><th scope="row">DualVLN</th><td>50.00</td><td>51.67</td></tr><tr><th scope="row">OpenUAV</th><td>28.00</td><td>26.00</td></tr><tr><th scope="row">OmniNav</th><td>48.38</td><td>50.72</td></tr><tr><th scope="row">OpenFlyV2</th><td>71.88</td><td>64.67</td></tr></tbody></table>
+          </div>
+          <div class="card colchart">
+            <div class="card-head"><h4>Success weighted by path length (SPL)</h4><p>% ↑</p></div>
+            <div class="plot">
+              <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>0</b></span><span style="--y:50.00%"><b>40</b></span><span style="--y:100.00%"><b>80</b></span></div>
+              <ul class="cols" style="--n:5">
+                <li class="col" tabindex="0" style="--h:35.76%" aria-label="AeroVLA: 28.61" data-model="AeroVLA" data-seen="28.61" data-unseen="26.85" data-seen-h="35.76" data-unseen-h="33.56"><span class="bar"></span><span class="val">28.61</span><span class="lab">AeroVLA</span></li>
+                <li class="col" tabindex="0" style="--h:46.56%" aria-label="DualVLN: 37.25" data-model="DualVLN" data-seen="37.25" data-unseen="35.63" data-seen-h="46.56" data-unseen-h="44.54"><span class="bar"></span><span class="val">37.25</span><span class="lab">DualVLN</span></li>
+                <li class="col" tabindex="0" style="--h:30.40%" aria-label="OpenUAV: 24.32" data-model="OpenUAV" data-seen="24.32" data-unseen="21.24" data-seen-h="30.40" data-unseen-h="26.55"><span class="bar"></span><span class="val">24.32</span><span class="lab">OpenUAV</span></li>
+                <li class="col" tabindex="0" style="--h:32.65%" aria-label="OmniNav: 26.12" data-model="OmniNav" data-seen="26.12" data-unseen="23.59" data-seen-h="32.65" data-unseen-h="29.49"><span class="bar"></span><span class="val">26.12</span><span class="lab">OmniNav</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:76.88%" aria-label="OpenFlyV2: 61.50" data-model="OpenFlyV2" data-seen="61.50" data-unseen="51.44" data-seen-h="76.88" data-unseen-h="64.30"><span class="bar"></span><span class="val">61.50</span><span class="lab">OpenFlyV2</span></li>
+              </ul>
+            </div>
+            <table class="sr-only"><caption>Success weighted by path length (SPL) (% ↑)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>28.61</td><td>26.85</td></tr><tr><th scope="row">DualVLN</th><td>37.25</td><td>35.63</td></tr><tr><th scope="row">OpenUAV</th><td>24.32</td><td>21.24</td></tr><tr><th scope="row">OmniNav</th><td>26.12</td><td>23.59</td></tr><tr><th scope="row">OpenFlyV2</th><td>61.50</td><td>51.44</td></tr></tbody></table>
+          </div>
+          <div class="card colchart">
+            <div class="card-head"><h4>Navigation error (NE)</h4><p>metres ↓</p></div>
+            <div class="plot">
+              <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>0</b></span><span style="--y:50.00%"><b>50</b></span><span style="--y:100.00%"><b>100</b></span></div>
+              <ul class="cols" style="--n:5">
+                <li class="col" tabindex="0" style="--h:76.50%" aria-label="AeroVLA: 76.50" data-model="AeroVLA" data-seen="76.50" data-unseen="83.90" data-seen-h="76.50" data-unseen-h="83.90"><span class="bar"></span><span class="val">76.50</span><span class="lab">AeroVLA</span></li>
+                <li class="col" tabindex="0" style="--h:65.75%" aria-label="DualVLN: 65.75" data-model="DualVLN" data-seen="65.75" data-unseen="57.98" data-seen-h="65.75" data-unseen-h="57.98"><span class="bar"></span><span class="val">65.75</span><span class="lab">DualVLN</span></li>
+                <li class="col" tabindex="0" style="--h:85.60%" aria-label="OpenUAV: 85.60" data-model="OpenUAV" data-seen="85.60" data-unseen="98.50" data-seen-h="85.60" data-unseen-h="98.50"><span class="bar"></span><span class="val">85.60</span><span class="lab">OpenUAV</span></li>
+                <li class="col" tabindex="0" style="--h:88.38%" aria-label="OmniNav: 88.38" data-model="OmniNav" data-seen="88.38" data-unseen="93.56" data-seen-h="88.38" data-unseen-h="93.56"><span class="bar"></span><span class="val">88.38</span><span class="lab">OmniNav</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:33.72%" aria-label="OpenFlyV2: 33.72" data-model="OpenFlyV2" data-seen="33.72" data-unseen="38.81" data-seen-h="33.72" data-unseen-h="38.81"><span class="bar"></span><span class="val">33.72</span><span class="lab">OpenFlyV2</span></li>
+              </ul>
+            </div>
+            <table class="sr-only"><caption>Navigation error (NE) (metres ↓)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>76.50</td><td>83.90</td></tr><tr><th scope="row">DualVLN</th><td>65.75</td><td>57.98</td></tr><tr><th scope="row">OpenUAV</th><td>85.60</td><td>98.50</td></tr><tr><th scope="row">OmniNav</th><td>88.38</td><td>93.56</td></tr><tr><th scope="row">OpenFlyV2</th><td>33.72</td><td>38.81</td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Real-world flight</h3>
+        <ul class="facts">
+          <li><strong>53%</strong><span>success rate, zero-shot</span></li>
+          <li><strong>300</strong><span>trials: 150 single- and 150 two&#8209;landmark</span></li>
+          <li><strong>10</strong><span>sites, eight of them unseen</span></li>
+          <li><strong>0</strong><span>real-world training flights</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Citation -->
+  <section class="section" id="citation">
+    <div class="wrap">
+      <div class="cite-head">
+        <h2>Citation</h2>
+        <button class="copy-btn" type="button" data-copy="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9z M5 15H4V4h11v1" /></svg><span>Copy BibTeX</span></button>
+      </div>
+      <p class="sub-lede">If you find OpenFlyV2 or the OpenFlyV2-130K dataset useful, please cite:</p>
+      <pre class="bibtex" tabindex="0"><code id="bibtex">@article{liu2026openflyv2,
+  title   = {OpenFlyV2: An Onboard Vision-Language-Action Model for Aerial Perception and Navigation},
+  author  = {Liu, Junli and You, Zhongrui and Li, Chenhui and Li, Zhen and Tian, Yuyang and Chen, Qizhen and Qu, Delin and Song, Haoming and Wang, Dong and Wang, Zhigang and Zhao, Bin},
+  journal = {arXiv preprint arXiv:2610.39287},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <nav class="footer-links" aria-label="Project links">
+      <a href="https://arxiv.org/abs/2610.39287" target="_blank" rel="noopener">arXiv</a>
+      <a href="https://github.com/SHAILAB-IPEC/OpenFlyV2" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://huggingface.co/datasets/IPEC-COMMUNITY/AeroBrain" target="_blank" rel="noopener">Hugging Face</a>
+      <a href="#top">Back to top</a>
+    </nav>
+    <p>© 2026 the OpenFlyV2 authors.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=12"></script>
+</body>
+</html>
