@@ -17,6 +17,14 @@ OpenFlyV2 unifies aerial perception and navigation in a single onboard vision-la
 - **Simulation-based training.** OpenFlyV2-130K comprises approximately 70,000 navigation trajectories and 60,000 vision-language instruction–response pairs.
 - **Zero-shot real-world transfer.** OpenFlyV2 achieves a 53% navigation success rate in 300 real-world flight trials across 10 environments, including 8 unseen sites, without training on real-world flight trajectories. The evaluation comprises 150 single-landmark and 150 two-landmark trials.
 
+## Model checkpoint
+
+Download the released [AeroBrain checkpoint](https://huggingface.co/IPEC-COMMUNITY/AeroBrain) from the repository root:
+
+```bash
+hf download IPEC-COMMUNITY/AeroBrain --local-dir outputs/AeroBrain
+```
+
 ## Dataset
 
 The **OpenFlyV2-130K** dataset is available on Hugging Face: **[🤗 IPEC-COMMUNITY/AeroBrain](https://huggingface.co/datasets/IPEC-COMMUNITY/AeroBrain)**. See [docs/dataset.md](docs/dataset.md) for the expected directory layout and feature schema.
