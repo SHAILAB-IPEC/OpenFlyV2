@@ -77,7 +77,12 @@ Each launcher accepts its JSON config as the first argument, for example `./scri
 
 ## Inference and evaluation
 
-Use `--checkpoint outputs/AeroBrain` with `python -m inference` or `python -m evaluation`.
+The [fixed test manifest](configs/eval/fixed_test_1100.json) contains 100 episodes for each of 11 environments. Place or symlink the raw trajectory directories under `dataset/` as described in the [evaluation setup](docs/navigation.md#run-a-simulator-evaluation). Run from the repository root to evaluate one environment on its 100 episodes.
+
+```bash
+python -m evaluation --checkpoint outputs/AeroBrain --environment env_airsim_18 \
+  --manifest configs/eval/fixed_test_1100.json --output results/aerobrain-airsim18.jsonl --denoise-steps 1
+```
 
 See the [navigation runtime guide](docs/navigation.md) for single-image action prediction and closed-loop simulator evaluation.
 

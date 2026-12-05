@@ -22,15 +22,18 @@ uv pip install --no-build-isolation airsim==1.8.1
 
 From the repository root, provide the runnable Linux scene under `envs/airsim/<environment>`, `envs/gs_airsim/<environment>` or `envs/ue/<environment>`. Supply that scene's PLY/PCD files under `dataset/dense_ins_data/<environment>` or `dataset/dense_ins_data0/<environment>`. The GS geometry scales are in `configs/scenes/`. GS installations with a custom UE5 client can install their matching `airsim_ue5` package. The simulator needs a working graphics runtime, and AirSim/GS use the RPC port configured in their scene settings.
 
-Use a JSON array of evaluation episodes. Each episode needs a trajectory directory containing `pose_bbox_updated.json` and a navigation instruction, for example:
+The [fixed test manifest](../configs/eval/fixed_test_1100.json) lists 1,100 episodes in benchmark order. Episode paths are relative to the working directory. Run from the repository root and place or symlink these four raw trajectory directories under `dataset/`, keeping their names:
 
-```json
-[{"env_name": "env_airsim_18", "path": "episodes/env_airsim_18/traj_1/run_01", "gpt_instruction": "Stop by the tower."}]
-```
+- `uav_vln_data_v2_0109`
+- `uav_vln_data_v2_0209`
+- `uav_vln_data_v2_1021_bbox_updated`
+- `uav_vln_data_v2_bbox_updated_1213`
+
+Each entry points to `dataset/<trajectory-directory>/<environment>/<trajectory>/<run>/` and reads `pose_bbox_updated.json` from that run. The manifest supplies the navigation instruction. When using a remote SimEnv service, make the same relative paths available from the service's working directory.
 
 ```bash
 python -m evaluation --checkpoint outputs/AeroBrain --environment env_airsim_18 \
-  --manifest episodes.json --output results/aerobrain-airsim18.jsonl --denoise-steps 1
+  --manifest configs/eval/fixed_test_1100.json --output results/aerobrain-airsim18.jsonl --denoise-steps 1
 ```
 
 Each invocation runs one environment. Use a fresh output file for each checkpoint/environment combination. Every completed episode produces a JSONL record with success, path-length-weighted success (SPL), oracle success (OSR), collision and distance. The final summary averages the episode scores. Set `--limit` for a subset and `--max-steps` for the episode budget. An existing compatible SimEnv HTTP service can supply observations and metrics via `--server URL`. Scene binaries and trajectory assets are external inputs.
