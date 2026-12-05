@@ -22,12 +22,12 @@ uv pip install --no-build-isolation airsim==1.8.1
 
 From the repository root, provide the runnable Linux scene under `envs/airsim/<environment>`, `envs/gs_airsim/<environment>` or `envs/ue/<environment>`. Supply that scene's PLY/PCD files under `dataset/dense_ins_data/<environment>` or `dataset/dense_ins_data0/<environment>`. The GS geometry scales are in `configs/scenes/`. GS installations with a custom UE5 client can install their matching `airsim_ue5` package. The simulator needs a working graphics runtime, and AirSim/GS use the RPC port configured in their scene settings.
 
-The [fixed test manifest](../configs/eval/fixed_test_1100.json) lists 1,100 episodes in benchmark order. Episode paths are relative to the working directory. Run from the repository root and place or symlink these four raw trajectory directories under `dataset/`, keeping their names:
+The [fixed test manifest](../configs/eval/fixed_test_1100.json) lists 1,100 episodes in benchmark order. Episode paths are relative to the working directory. Download the pose annotations from the AeroBrain dataset and extract them from the repository root:
 
-- `uav_vln_data_v2_0109`
-- `uav_vln_data_v2_0209`
-- `uav_vln_data_v2_1021_bbox_updated`
-- `uav_vln_data_v2_bbox_updated_1213`
+```bash
+hf download IPEC-COMMUNITY/AeroBrain eval/fixed_test_1100_poses.tar.gz --repo-type dataset --local-dir downloads
+tar -xzf downloads/eval/fixed_test_1100_poses.tar.gz
+```
 
 Each entry points to `dataset/<trajectory-directory>/<environment>/<trajectory>/<run>/` and reads `pose_bbox_updated.json` from that run. The manifest supplies the navigation instruction. When using a remote SimEnv service, make the same relative paths available from the service's working directory.
 

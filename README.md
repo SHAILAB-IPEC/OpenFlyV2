@@ -77,9 +77,12 @@ Each launcher accepts its JSON config as the first argument, for example `./scri
 
 ## Inference and evaluation
 
-The [fixed test manifest](configs/eval/fixed_test_1100.json) contains 100 episodes for each of 11 environments. Place or symlink the raw trajectory directories under `dataset/` as described in the [evaluation setup](docs/navigation.md#run-a-simulator-evaluation). Run from the repository root to evaluate one environment on its 100 episodes.
+The [fixed test manifest](configs/eval/fixed_test_1100.json) contains 100 episodes for each of 11 environments. After setting up the checkpoint, simulator and scene point clouds as described in the [evaluation setup](docs/navigation.md#run-a-simulator-evaluation), run the following from the repository root. Extraction puts every episode’s pose annotation at the path used by the manifest.
 
 ```bash
+hf download IPEC-COMMUNITY/AeroBrain eval/fixed_test_1100_poses.tar.gz --repo-type dataset --local-dir downloads
+tar -xzf downloads/eval/fixed_test_1100_poses.tar.gz
+
 python -m evaluation --checkpoint outputs/AeroBrain --environment env_airsim_18 \
   --manifest configs/eval/fixed_test_1100.json --output results/aerobrain-airsim18.jsonl --denoise-steps 1
 ```
