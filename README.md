@@ -117,4 +117,10 @@ If you find OpenFlyV2 or the OpenFlyV2-130K dataset useful, please cite:
 
 ## License
 
-The OpenFlyV2 source code is licensed under the [Apache License, Version 2.0](LICENSE). Third-party source attributions are listed in [NOTICE](NOTICE). Externally distributed datasets and model weights are subject to their respective providers’ terms.
+| Resource | License | Permitted uses |
+| --- | --- | --- |
+| OpenFlyV2 source code | [Apache-2.0](LICENSE) | Use, modify, redistribute, and deploy commercially. |
+| [AeroBrain model weights](https://huggingface.co/IPEC-COMMUNITY/AeroBrain) | [Apache-2.0](https://huggingface.co/IPEC-COMMUNITY/AeroBrain/blob/main/LICENSE) | Commercial use is permitted. We encourage third-party deployment, quantization, and adaptation to new hardware. |
+| [OpenFlyV2-130K dataset](https://huggingface.co/datasets/IPEC-COMMUNITY/AeroBrain) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | Noncommercial use, including research, is permitted. Commercial use requires separate authorization from the rights holders. |
+
+When sharing the dataset or an adaptation, credit the OpenFlyV2 authors, link to the dataset and license, and indicate any changes. See [NOTICE](NOTICE) for third-party code attributions.
