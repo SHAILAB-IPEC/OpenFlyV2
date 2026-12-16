@@ -117,14 +117,14 @@ If you find OpenFlyV2 or the OpenFlyV2-130K dataset useful, please cite:
 
 ## License
 
-**The current licenses do not grant general commercial use rights.** Commercial use outside the permissions below requires separate authorization from the rights holders.
+Commercial use of the AeroBrain weights or OpenFlyV2-130K dataset requires separate authorization from the rights holders.
 
 | Resource | License | Permitted uses |
 | --- | --- | --- |
-| OpenFlyV2 source code | [PolyForm Noncommercial 1.0.0](LICENSE) | Use, modify, and redistribute for noncommercial purposes and other uses expressly permitted by the license, including its provisions for listed institutions. |
+| OpenFlyV2 source code | [Apache-2.0](LICENSE) | Use, modify, redistribute, and deploy commercially. |
 | [AeroBrain model weights](https://huggingface.co/IPEC-COMMUNITY/AeroBrain) | [CC BY-NC 4.0](https://huggingface.co/IPEC-COMMUNITY/AeroBrain/blob/main/LICENSE) | Noncommercial deployment, quantization, and hardware adaptation with attribution. |
 | [OpenFlyV2-130K dataset](https://huggingface.co/datasets/IPEC-COMMUNITY/AeroBrain) | [CC BY-NC 4.0](https://huggingface.co/datasets/IPEC-COMMUNITY/AeroBrain/blob/main/LICENSE) | Noncommercial use, including research, with attribution. |
 
 When sharing the weights, dataset, or adaptations, credit the OpenFlyV2 authors, link to the source and license, and indicate any changes.
 
-Third-party components retain their original licenses. See [NOTICE](NOTICE) and the [Apache-2.0 license text](LICENSES/Apache-2.0.txt). This change does not revoke rights previously granted under Apache-2.0 for the code or weights.
+See [NOTICE](NOTICE) for third-party code attributions. Previously granted Apache-2.0 rights for model weights remain in effect.
