@@ -82,7 +82,7 @@
     <div class="wrap wide">
       <div class="section-head">
         <h2>Zero-shot real-world flight</h2>
-        <p class="lede">Every computation runs on the aircraft: a DJI M30T carrying an NVIDIA Jetson Orin NX. The policy was trained only in simulation and had never seen real flight data.</p>
+        <p class="lede">Every computation runs on the aircraft: a DJI M30T carrying an NVIDIA Jetson Orin NX. The policy was trained in simulation, without training on real-world flight trajectories.</p>
       </div>
 
       <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Real-world flights">
@@ -167,7 +167,7 @@
         <li><strong>1B</strong><span>parameters, one checkpoint</span></li>
         <li><strong>10&nbsp;Hz</strong><span>12-waypoint action chunks</span></li>
         <li><strong>Orin&nbsp;NX</strong><span>fully onboard inference</span></li>
-        <li><strong>53%</strong><span>success over 300 real-world trials</span></li>
+        <li><strong>53.33%</strong><span>success over 300 real-world trials</span></li>
       </ul>
     </div>
   </section>
@@ -176,7 +176,7 @@
   <section class="section" id="abstract">
     <div class="wrap">
       <h2>Abstract</h2>
-      <p class="abstract">Human cognition flexibly draws on a shared perceptual foundation to understand environments, attend to referenced entities, reason about spatial relationships, and act. Endowing aerial robots with an analogous functional organization remains challenging, as existing systems are often specialized for individual capabilities, dependent on offboard computation, or unable to sustain closed-loop operation on resource-constrained platforms. We present OpenFlyV2, a unified onboard vision-language-action architecture that uses a shared vision-language representation to support semantic understanding, language-grounded perception, spatial reasoning, and continuous aerial control within a single model. A compact action expert converts the shared multimodal context into short-horizon flight waypoints, while motion-aware temporal memory and action priors reduce the computational cost of closed-loop execution. We construct <span class="nowrap">OpenFlyV2-130K</span>, a simulation-based dataset comprising approximately 70,000 navigation trajectories and 60,000 vision-language instruction–response pairs. OpenFlyV2 generates action chunks, each comprising 12 waypoints, entirely onboard at 10 Hz using an NVIDIA Jetson Orin NX. It transfers zero-shot from simulation to physical quadrotor flight, achieving a 53% navigation success rate in 300 trials across 10 real-world environments without real-world aerial training data. Extensive results demonstrate that broad vision-language competence and continuous closed-loop flight can coexist within a single model on a resource-constrained aerial platform.</p>
+      <p class="abstract">Human cognition flexibly draws on a shared perceptual foundation to understand environments, attend to referenced entities, reason about spatial relationships, and act. Endowing aerial robots with an analogous functional organization remains challenging, as existing systems are often specialized for individual capabilities, dependent on offboard computation, or unable to sustain closed-loop operation on resource-constrained platforms. We present OpenFlyV2, a unified onboard vision-language-action architecture that uses a shared vision-language representation to support semantic understanding, language-grounded perception, spatial reasoning, and continuous aerial control within a single model. A compact action expert converts the shared multimodal context into short-horizon flight waypoints, while motion-aware temporal memory and action priors reduce the computational cost of closed-loop execution. We construct <span class="nowrap">OpenFlyV2-130K</span>, a simulation-based dataset comprising approximately 70,000 navigation trajectories and 60,000 vision-language instruction–response pairs. OpenFlyV2 generates action chunks, each comprising 12 waypoints, entirely onboard at 10 Hz using an NVIDIA Jetson Orin NX. It transfers from simulation to physical quadrotor flight without training on real-world flight trajectories, achieving a 53.33% navigation success rate in 300 trials across 10 real-world environments. Extensive results demonstrate that broad vision-language competence and continuous closed-loop flight can coexist within a single model on a resource-constrained aerial platform.</p>
     </div>
   </section>
 
@@ -354,7 +354,7 @@
 
       <div class="subsection">
         <h3>Aerial understanding</h3>
-        <p class="sub-lede">OpenFlyV2, with a 0.8B vision-language backbone, against three general-purpose models. 300 test examples per task and 1,000 for visual grounding. Hover or tap a bar for its value; axes that don't start at zero are marked with a break, as in the paper.</p>
+        <p class="sub-lede">OpenFlyV2, with a 0.8B vision-language backbone, against three general-purpose models. 300 test examples per task; visual grounding Acc@0.5 is evaluated on 250 visible-target examples (with 50 additional absent-target examples). Hover or tap a bar for its value; axes that don't start at zero are marked with a break. Values follow <a href="https://arxiv.org/html/2610.39287v4#S2.SS3">arXiv v4, Fig. 4A</a>.</p>
         <div class="metric-grid five">
           <div class="card colchart">
             <div class="card-head"><h4>Color recognition</h4><p>accuracy, % ↑</p></div>
@@ -363,11 +363,11 @@
               <ul class="cols" style="--n:4">
                 <li class="col" tabindex="0" style="--h:36.00%" aria-label="Qwen3.5-9B: 74" data-model="Qwen3.5-9B"><span class="bar"></span><span class="val">74</span><span class="lab">Qwen3.5-9B</span></li>
                 <li class="col" tabindex="0" style="--h:20.00%" aria-label="Gemini 3 Flash: 70" data-model="Gemini 3 Flash"><span class="bar"></span><span class="val">70</span><span class="lab">Gemini 3 Flash</span></li>
-                <li class="col" tabindex="0" style="--h:80.00%" aria-label="GPT-5.5: 85" data-model="GPT-5.5"><span class="bar"></span><span class="val">85</span><span class="lab">GPT-5.5</span></li>
+                <li class="col" tabindex="0" style="--h:8.00%" aria-label="GPT-5.5: 67" data-model="GPT-5.5"><span class="bar"></span><span class="val">67</span><span class="lab">GPT-5.5</span></li>
                 <li class="col is-ours" tabindex="0" style="--h:64.00%" aria-label="OpenFlyV2: 81" data-model="OpenFlyV2"><span class="bar"></span><span class="val">81</span><span class="lab">OpenFlyV2</span></li>
               </ul>
             </div>
-            <table class="sr-only"><caption>Color recognition (accuracy, % ↑)</caption><thead><tr><th>Model</th><th>Value</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-9B</th><td>74</td></tr><tr><th scope="row">Gemini 3 Flash</th><td>70</td></tr><tr><th scope="row">GPT-5.5</th><td>85</td></tr><tr><th scope="row">OpenFlyV2</th><td>81</td></tr></tbody></table>
+            <table class="sr-only"><caption>Color recognition (accuracy, % ↑)</caption><thead><tr><th>Model</th><th>Value</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-9B</th><td>74</td></tr><tr><th scope="row">Gemini 3 Flash</th><td>70</td></tr><tr><th scope="row">GPT-5.5</th><td>67</td></tr><tr><th scope="row">OpenFlyV2</th><td>81</td></tr></tbody></table>
           </div>
           <div class="card colchart">
             <div class="card-head"><h4>Object description</h4><p>score out of 10 ↑</p></div>
@@ -387,13 +387,13 @@
             <div class="plot is-truncated">
               <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>55</b></span><span style="--y:33.33%"><b>70</b></span><span style="--y:66.67%"><b>85</b></span><span style="--y:100.00%"><b>100</b></span></div><svg class="axis-break" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 9 6 1M8 9l5-8"/></svg>
               <ul class="cols" style="--n:4">
-                <li class="col" tabindex="0" style="--h:9.11%" aria-label="Qwen3.5-9B: 59.1" data-model="Qwen3.5-9B"><span class="bar"></span><span class="val">59.1</span><span class="lab">Qwen3.5-9B</span></li>
-                <li class="col" tabindex="0" style="--h:14.67%" aria-label="Gemini 3 Flash: 61.6" data-model="Gemini 3 Flash"><span class="bar"></span><span class="val">61.6</span><span class="lab">Gemini 3 Flash</span></li>
-                <li class="col" tabindex="0" style="--h:14.67%" aria-label="GPT-5.5: 61.6" data-model="GPT-5.5"><span class="bar"></span><span class="val">61.6</span><span class="lab">GPT-5.5</span></li>
-                <li class="col is-ours" tabindex="0" style="--h:26.89%" aria-label="OpenFlyV2: 67.1" data-model="OpenFlyV2"><span class="bar"></span><span class="val">67.1</span><span class="lab">OpenFlyV2</span></li>
+                <li class="col" tabindex="0" style="--h:20.00%" aria-label="Qwen3.5-9B: 64.0" data-model="Qwen3.5-9B"><span class="bar"></span><span class="val">64.0</span><span class="lab">Qwen3.5-9B</span></li>
+                <li class="col" tabindex="0" style="--h:12.89%" aria-label="Gemini 3 Flash: 60.8" data-model="Gemini 3 Flash"><span class="bar"></span><span class="val">60.8</span><span class="lab">Gemini 3 Flash</span></li>
+                <li class="col" tabindex="0" style="--h:18.22%" aria-label="GPT-5.5: 63.2" data-model="GPT-5.5"><span class="bar"></span><span class="val">63.2</span><span class="lab">GPT-5.5</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:20.89%" aria-label="OpenFlyV2: 64.4" data-model="OpenFlyV2"><span class="bar"></span><span class="val">64.4</span><span class="lab">OpenFlyV2</span></li>
               </ul>
             </div>
-            <table class="sr-only"><caption>Visual grounding (Acc@0.5, % ↑)</caption><thead><tr><th>Model</th><th>Value</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-9B</th><td>59.1</td></tr><tr><th scope="row">Gemini 3 Flash</th><td>61.6</td></tr><tr><th scope="row">GPT-5.5</th><td>61.6</td></tr><tr><th scope="row">OpenFlyV2</th><td>67.1</td></tr></tbody></table>
+            <table class="sr-only"><caption>Visual grounding (Acc@0.5, % ↑)</caption><thead><tr><th>Model</th><th>Value</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-9B</th><td>64.0</td></tr><tr><th scope="row">Gemini 3 Flash</th><td>60.8</td></tr><tr><th scope="row">GPT-5.5</th><td>63.2</td></tr><tr><th scope="row">OpenFlyV2</th><td>64.4</td></tr></tbody></table>
           </div>
           <div class="card colchart">
             <div class="card-head"><h4>Distance estimation</h4><p>relative error ↓</p></div>
@@ -428,7 +428,7 @@
         <div class="sub-head">
           <div>
             <h3>Navigation in simulation</h3>
-            <p class="sub-lede">Four open-source baselines trained on the same navigation data, evaluated on 800 episodes in seen and 300 in unseen environments. Success requires an explicit stop within 25&nbsp;m of the goal.</p>
+            <p class="sub-lede">Four open-source baselines trained on the same navigation data, evaluated on 800 episodes in seen and 300 in unseen environments. Episodes end at the model's stop command or after 250 execution steps. Success requires a terminal goal distance below 25&nbsp;m and no detected collision during the episode. Values are rounded from <a href="https://arxiv.org/html/2610.39287v4#S2.SS4">arXiv v4, Fig. 4B and Section 2.4</a>; the evaluation protocol is described in <a href="https://arxiv.org/html/2610.39287v4#S4.SS7">Section 4.7</a>.</p>
           </div>
           <div class="seg" role="radiogroup" aria-label="Evaluation split">
             <button type="button" role="radio" aria-checked="true" data-split="seen">Seen <span>800 episodes</span></button>
@@ -441,14 +441,14 @@
             <div class="plot">
               <div class="gridlines" aria-hidden="true"><span style="--y:0.00%"><b>0</b></span><span style="--y:50.00%"><b>40</b></span><span style="--y:100.00%"><b>80</b></span></div>
               <ul class="cols" style="--n:5">
-                <li class="col" tabindex="0" style="--h:40.67%" aria-label="AeroVLA: 32.54" data-model="AeroVLA" data-seen="32.54" data-unseen="27.67" data-seen-h="40.67" data-unseen-h="34.59"><span class="bar"></span><span class="val">32.54</span><span class="lab">AeroVLA</span></li>
+                <li class="col" tabindex="0" style="--h:40.63%" aria-label="AeroVLA: 32.50" data-model="AeroVLA" data-seen="32.50" data-unseen="27.67" data-seen-h="40.63" data-unseen-h="34.59"><span class="bar"></span><span class="val">32.50</span><span class="lab">AeroVLA</span></li>
                 <li class="col" tabindex="0" style="--h:48.60%" aria-label="DualVLN: 38.88" data-model="DualVLN" data-seen="38.88" data-unseen="36.67" data-seen-h="48.60" data-unseen-h="45.84"><span class="bar"></span><span class="val">38.88</span><span class="lab">DualVLN</span></li>
-                <li class="col" tabindex="0" style="--h:34.29%" aria-label="OpenUAV: 27.43" data-model="OpenUAV" data-seen="27.43" data-unseen="23.00" data-seen-h="34.29" data-unseen-h="28.75"><span class="bar"></span><span class="val">27.43</span><span class="lab">OpenUAV</span></li>
-                <li class="col" tabindex="0" style="--h:33.90%" aria-label="OmniNav: 27.12" data-model="OmniNav" data-seen="27.12" data-unseen="24.64" data-seen-h="33.90" data-unseen-h="30.80"><span class="bar"></span><span class="val">27.12</span><span class="lab">OmniNav</span></li>
-                <li class="col is-ours" tabindex="0" style="--h:78.60%" aria-label="OpenFlyV2: 62.88" data-model="OpenFlyV2" data-seen="62.88" data-unseen="52.67" data-seen-h="78.60" data-unseen-h="65.84"><span class="bar"></span><span class="val">62.88</span><span class="lab">OpenFlyV2</span></li>
+                <li class="col" tabindex="0" style="--h:34.23%" aria-label="OpenUAV: 27.38" data-model="OpenUAV" data-seen="27.38" data-unseen="23.00" data-seen-h="34.23" data-unseen-h="28.75"><span class="bar"></span><span class="val">27.38</span><span class="lab">OpenUAV</span></li>
+                <li class="col" tabindex="0" style="--h:33.91%" aria-label="OmniNav: 27.13" data-model="OmniNav" data-seen="27.13" data-unseen="24.67" data-seen-h="33.91" data-unseen-h="30.84"><span class="bar"></span><span class="val">27.13</span><span class="lab">OmniNav</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:79.06%" aria-label="OpenFlyV2: 63.25" data-model="OpenFlyV2" data-seen="63.25" data-unseen="51.33" data-seen-h="79.06" data-unseen-h="64.16"><span class="bar"></span><span class="val">63.25</span><span class="lab">OpenFlyV2</span></li>
               </ul>
             </div>
-            <table class="sr-only"><caption>Success rate (SR) (% ↑)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>32.54</td><td>27.67</td></tr><tr><th scope="row">DualVLN</th><td>38.88</td><td>36.67</td></tr><tr><th scope="row">OpenUAV</th><td>27.43</td><td>23.00</td></tr><tr><th scope="row">OmniNav</th><td>27.12</td><td>24.64</td></tr><tr><th scope="row">OpenFlyV2</th><td>62.88</td><td>52.67</td></tr></tbody></table>
+            <table class="sr-only"><caption>Success rate (SR) (% ↑)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>32.50</td><td>27.67</td></tr><tr><th scope="row">DualVLN</th><td>38.88</td><td>36.67</td></tr><tr><th scope="row">OpenUAV</th><td>27.38</td><td>23.00</td></tr><tr><th scope="row">OmniNav</th><td>27.13</td><td>24.67</td></tr><tr><th scope="row">OpenFlyV2</th><td>63.25</td><td>51.33</td></tr></tbody></table>
           </div>
           <div class="card colchart">
             <div class="card-head"><h4>Oracle success rate (OSR)</h4><p>% ↑</p></div>
@@ -458,11 +458,11 @@
                 <li class="col" tabindex="0" style="--h:43.75%" aria-label="AeroVLA: 35.00" data-model="AeroVLA" data-seen="35.00" data-unseen="33.33" data-seen-h="43.75" data-unseen-h="41.66"><span class="bar"></span><span class="val">35.00</span><span class="lab">AeroVLA</span></li>
                 <li class="col" tabindex="0" style="--h:62.50%" aria-label="DualVLN: 50.00" data-model="DualVLN" data-seen="50.00" data-unseen="51.67" data-seen-h="62.50" data-unseen-h="64.59"><span class="bar"></span><span class="val">50.00</span><span class="lab">DualVLN</span></li>
                 <li class="col" tabindex="0" style="--h:35.00%" aria-label="OpenUAV: 28.00" data-model="OpenUAV" data-seen="28.00" data-unseen="26.00" data-seen-h="35.00" data-unseen-h="32.50"><span class="bar"></span><span class="val">28.00</span><span class="lab">OpenUAV</span></li>
-                <li class="col" tabindex="0" style="--h:60.48%" aria-label="OmniNav: 48.38" data-model="OmniNav" data-seen="48.38" data-unseen="50.72" data-seen-h="60.48" data-unseen-h="63.40"><span class="bar"></span><span class="val">48.38</span><span class="lab">OmniNav</span></li>
-                <li class="col is-ours" tabindex="0" style="--h:89.85%" aria-label="OpenFlyV2: 71.88" data-model="OpenFlyV2" data-seen="71.88" data-unseen="64.67" data-seen-h="89.85" data-unseen-h="80.84"><span class="bar"></span><span class="val">71.88</span><span class="lab">OpenFlyV2</span></li>
+                <li class="col" tabindex="0" style="--h:60.48%" aria-label="OmniNav: 48.38" data-model="OmniNav" data-seen="48.38" data-unseen="50.67" data-seen-h="60.48" data-unseen-h="63.34"><span class="bar"></span><span class="val">48.38</span><span class="lab">OmniNav</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:88.44%" aria-label="OpenFlyV2: 70.75" data-model="OpenFlyV2" data-seen="70.75" data-unseen="61.00" data-seen-h="88.44" data-unseen-h="76.25"><span class="bar"></span><span class="val">70.75</span><span class="lab">OpenFlyV2</span></li>
               </ul>
             </div>
-            <table class="sr-only"><caption>Oracle success rate (OSR) (% ↑)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>35.00</td><td>33.33</td></tr><tr><th scope="row">DualVLN</th><td>50.00</td><td>51.67</td></tr><tr><th scope="row">OpenUAV</th><td>28.00</td><td>26.00</td></tr><tr><th scope="row">OmniNav</th><td>48.38</td><td>50.72</td></tr><tr><th scope="row">OpenFlyV2</th><td>71.88</td><td>64.67</td></tr></tbody></table>
+            <table class="sr-only"><caption>Oracle success rate (OSR) (% ↑)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>35.00</td><td>33.33</td></tr><tr><th scope="row">DualVLN</th><td>50.00</td><td>51.67</td></tr><tr><th scope="row">OpenUAV</th><td>28.00</td><td>26.00</td></tr><tr><th scope="row">OmniNav</th><td>48.38</td><td>50.67</td></tr><tr><th scope="row">OpenFlyV2</th><td>70.75</td><td>61.00</td></tr></tbody></table>
           </div>
           <div class="card colchart">
             <div class="card-head"><h4>Success weighted by path length (SPL)</h4><p>% ↑</p></div>
@@ -473,10 +473,10 @@
                 <li class="col" tabindex="0" style="--h:46.56%" aria-label="DualVLN: 37.25" data-model="DualVLN" data-seen="37.25" data-unseen="35.63" data-seen-h="46.56" data-unseen-h="44.54"><span class="bar"></span><span class="val">37.25</span><span class="lab">DualVLN</span></li>
                 <li class="col" tabindex="0" style="--h:30.40%" aria-label="OpenUAV: 24.32" data-model="OpenUAV" data-seen="24.32" data-unseen="21.24" data-seen-h="30.40" data-unseen-h="26.55"><span class="bar"></span><span class="val">24.32</span><span class="lab">OpenUAV</span></li>
                 <li class="col" tabindex="0" style="--h:32.65%" aria-label="OmniNav: 26.12" data-model="OmniNav" data-seen="26.12" data-unseen="23.59" data-seen-h="32.65" data-unseen-h="29.49"><span class="bar"></span><span class="val">26.12</span><span class="lab">OmniNav</span></li>
-                <li class="col is-ours" tabindex="0" style="--h:76.88%" aria-label="OpenFlyV2: 61.50" data-model="OpenFlyV2" data-seen="61.50" data-unseen="51.44" data-seen-h="76.88" data-unseen-h="64.30"><span class="bar"></span><span class="val">61.50</span><span class="lab">OpenFlyV2</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:77.10%" aria-label="OpenFlyV2: 61.68" data-model="OpenFlyV2" data-seen="61.68" data-unseen="50.16" data-seen-h="77.10" data-unseen-h="62.70"><span class="bar"></span><span class="val">61.68</span><span class="lab">OpenFlyV2</span></li>
               </ul>
             </div>
-            <table class="sr-only"><caption>Success weighted by path length (SPL) (% ↑)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>28.61</td><td>26.85</td></tr><tr><th scope="row">DualVLN</th><td>37.25</td><td>35.63</td></tr><tr><th scope="row">OpenUAV</th><td>24.32</td><td>21.24</td></tr><tr><th scope="row">OmniNav</th><td>26.12</td><td>23.59</td></tr><tr><th scope="row">OpenFlyV2</th><td>61.50</td><td>51.44</td></tr></tbody></table>
+            <table class="sr-only"><caption>Success weighted by path length (SPL) (% ↑)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>28.61</td><td>26.85</td></tr><tr><th scope="row">DualVLN</th><td>37.25</td><td>35.63</td></tr><tr><th scope="row">OpenUAV</th><td>24.32</td><td>21.24</td></tr><tr><th scope="row">OmniNav</th><td>26.12</td><td>23.59</td></tr><tr><th scope="row">OpenFlyV2</th><td>61.68</td><td>50.16</td></tr></tbody></table>
           </div>
           <div class="card colchart">
             <div class="card-head"><h4>Navigation error (NE)</h4><p>metres ↓</p></div>
@@ -487,10 +487,10 @@
                 <li class="col" tabindex="0" style="--h:65.75%" aria-label="DualVLN: 65.75" data-model="DualVLN" data-seen="65.75" data-unseen="57.98" data-seen-h="65.75" data-unseen-h="57.98"><span class="bar"></span><span class="val">65.75</span><span class="lab">DualVLN</span></li>
                 <li class="col" tabindex="0" style="--h:85.60%" aria-label="OpenUAV: 85.60" data-model="OpenUAV" data-seen="85.60" data-unseen="98.50" data-seen-h="85.60" data-unseen-h="98.50"><span class="bar"></span><span class="val">85.60</span><span class="lab">OpenUAV</span></li>
                 <li class="col" tabindex="0" style="--h:88.38%" aria-label="OmniNav: 88.38" data-model="OmniNav" data-seen="88.38" data-unseen="93.56" data-seen-h="88.38" data-unseen-h="93.56"><span class="bar"></span><span class="val">88.38</span><span class="lab">OmniNav</span></li>
-                <li class="col is-ours" tabindex="0" style="--h:33.72%" aria-label="OpenFlyV2: 33.72" data-model="OpenFlyV2" data-seen="33.72" data-unseen="38.81" data-seen-h="33.72" data-unseen-h="38.81"><span class="bar"></span><span class="val">33.72</span><span class="lab">OpenFlyV2</span></li>
+                <li class="col is-ours" tabindex="0" style="--h:32.87%" aria-label="OpenFlyV2: 32.87" data-model="OpenFlyV2" data-seen="32.87" data-unseen="37.73" data-seen-h="32.87" data-unseen-h="37.73"><span class="bar"></span><span class="val">32.87</span><span class="lab">OpenFlyV2</span></li>
               </ul>
             </div>
-            <table class="sr-only"><caption>Navigation error (NE) (metres ↓)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>76.50</td><td>83.90</td></tr><tr><th scope="row">DualVLN</th><td>65.75</td><td>57.98</td></tr><tr><th scope="row">OpenUAV</th><td>85.60</td><td>98.50</td></tr><tr><th scope="row">OmniNav</th><td>88.38</td><td>93.56</td></tr><tr><th scope="row">OpenFlyV2</th><td>33.72</td><td>38.81</td></tr></tbody></table>
+            <table class="sr-only"><caption>Navigation error (NE) (metres ↓)</caption><thead><tr><th>Model</th><th>Seen</th><th>Unseen</th></tr></thead><tbody><tr><th scope="row">AeroVLA</th><td>76.50</td><td>83.90</td></tr><tr><th scope="row">DualVLN</th><td>65.75</td><td>57.98</td></tr><tr><th scope="row">OpenUAV</th><td>85.60</td><td>98.50</td></tr><tr><th scope="row">OmniNav</th><td>88.38</td><td>93.56</td></tr><tr><th scope="row">OpenFlyV2</th><td>32.87</td><td>37.73</td></tr></tbody></table>
           </div>
         </div>
       </div>
@@ -498,7 +498,7 @@
       <div class="subsection">
         <h3>Real-world flight</h3>
         <ul class="facts">
-          <li><strong>53%</strong><span>success rate, zero-shot</span></li>
+          <li><strong>53.33%</strong><span>success rate (160 / 300 trials)</span></li>
           <li><strong>300</strong><span>trials: 150 single- and 150 two&#8209;landmark</span></li>
           <li><strong>10</strong><span>sites, eight of them unseen</span></li>
           <li><strong>0</strong><span>real-world training flights</span></li>
