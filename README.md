@@ -77,6 +77,8 @@ Each launcher accepts its JSON config as the first argument, for example `./scri
 
 ## Inference and evaluation
 
+[**AeroBrain simulation results**](docs/evaluation_results.md) include per-environment metrics and episode-level scores for the 600 public episodes, plus seen and unseen totals for the full 1,100-episode benchmark. The paper used two denoising steps. The example below uses one.
+
 The [fixed test manifest](configs/eval/fixed_test_1100.json) contains 100 episodes for each of 11 environments. After setting up the checkpoint, simulator and scene point clouds as described in the [evaluation setup](docs/navigation.md#run-a-simulator-evaluation), run the following from the repository root. Extraction puts every episode’s pose annotation at the path used by the manifest.
 
 ```bash
